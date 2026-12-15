@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#0f766e" />
+  <link rel="manifest" href="./manifest.json" />
   <title>PetAgenda — Pet Shop & Banho e Tosa</title>
   <style>
     :root {
@@ -579,7 +580,7 @@
 
     .return-alert-box {
       margin-top: 8px;
-      padding: 8px 11px;
+      padding: 9px 11px;
       border-radius: 10px;
       font-size: 12px;
       font-weight: 700;
@@ -597,6 +598,47 @@
       background: var(--orange-soft);
       color: var(--orange);
       border-color: var(--orange-border);
+    }
+
+    .return-alert-box.confirmed {
+      background: var(--green-soft);
+      color: var(--green-dark);
+      border-color: var(--green-border);
+    }
+
+    .mini-ctrl-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .mini-btn {
+      padding: 5px 9px;
+      border-radius: 8px;
+      border: 1px solid rgba(0, 0, 0, 0.14);
+      background: #ffffff;
+      color: var(--text);
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      min-height: 30px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .mini-btn.ok {
+      background: var(--green);
+      color: #ffffff;
+      border-color: var(--green);
+    }
+
+    .mini-btn.warn {
+      background: var(--red-soft);
+      color: var(--red);
+      border-color: #fecaca;
     }
 
     .care-badge-list {
@@ -729,12 +771,17 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 11px 12px;
+      padding: 12px;
       border: 1px solid var(--border);
       border-radius: 12px;
       background: var(--surface-soft);
       margin-bottom: 9px;
       flex-wrap: wrap;
+    }
+
+    .reminder-item.is-confirmed {
+      background: var(--green-soft);
+      border-color: var(--green-border);
     }
 
     .reminder-info strong {
@@ -746,6 +793,13 @@
     .reminder-info span {
       font-size: 12px;
       color: var(--muted);
+    }
+
+    .rem-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
     }
 
     /* FOOTER RESET */
@@ -1027,6 +1081,7 @@
     <div class="card" style="margin-top: 16px;">
       <div class="card-heading">
         <span><span data-ico="bell"></span> Lembretes de Retorno (15 dias)</span>
+        <button type="button" class="mini-btn ok" onclick="openReminderModal()">+ Novo Lembrete</button>
       </div>
       <div id="reminders-list"></div>
     </div>
@@ -1114,8 +1169,8 @@
     </div>
     <div class="grid-2">
       <div>
-        <label class="field-lbl" for="e-retorno-dias">Aviso de Retorno (dias)</label>
-        <input type="number" id="e-retorno-dias" min="1" max="120" value="15" />
+        <label class="field-lbl" for="e-retorno-dias">Aviso de Retorno (dias — 0 = sem aviso)</label>
+        <input type="number" id="e-retorno-dias" min="0" max="180" value="15" />
       </div>
       <div>
         <label class="field-lbl" for="e-aviso-nota">Observação do Aviso / Cliente</label>
@@ -1134,6 +1189,42 @@
     </div>
     <button type="button" class="btn-wa-main" style="background: var(--teal); box-shadow: none;" onclick="saveEditedBooking()">
       Salvar Alterações
+    </button>
+  </div>
+</div>
+
+<!-- MODAL: NOVO / EDITAR LEMBRETE DE RETORNO -->
+<div class="modal-backdrop" id="modal-reminder">
+  <div class="modal-panel">
+    <div class="modal-top">
+      <h3 id="rem-modal-title">Editar Lembrete de Retorno</h3>
+      <button type="button" class="btn-close-x" onclick="closeModal('modal-reminder')">✕</button>
+    </div>
+    <input type="hidden" id="r-id" />
+    <div class="grid-2">
+      <div>
+        <label class="field-lbl" for="r-pet">Nome do Pet *</label>
+        <input type="text" id="r-pet" placeholder="Ex: Luna" />
+      </div>
+      <div>
+        <label class="field-lbl" for="r-tutor">Nome do Tutor *</label>
+        <input type="text" id="r-tutor" placeholder="Ex: Patrícia Mendes" />
+      </div>
+    </div>
+    <div class="grid-2">
+      <div>
+        <label class="field-lbl" for="r-fone">WhatsApp (com DDD) *</label>
+        <input type="tel" id="r-fone" placeholder="Ex: 14998112233" />
+      </div>
+      <div>
+        <label class="field-lbl" for="r-dias">Ciclo do Lembrete (dias)</label>
+        <input type="number" id="r-dias" min="1" max="180" value="15" />
+      </div>
+    </div>
+    <label class="field-lbl" for="r-servico">Último Serviço / Motivo</label>
+    <input type="text" id="r-servico" placeholder="Ex: Banho Completo" />
+    <button type="button" class="btn-wa-main" style="background: var(--teal); box-shadow: none; margin-top: 16px;" onclick="saveReminderModal()">
+      Salvar Lembrete
     </button>
   </div>
 </div>
@@ -1190,6 +1281,12 @@
 </div>
 
 <script>
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
+
   const WHATSAPP_LOJA_PADRAO = '5514999999999';
   const NOME_LOJA_PADRAO = 'PetAgenda';
 
@@ -1218,9 +1315,9 @@
     'Pronto para Retirada'
   ];
 
-  const STORAGE_BOOKINGS = 'petagenda_bookings_v3';
-  const STORAGE_SETTINGS = 'petagenda_settings_v3';
-  const STORAGE_REMINDERS = 'petagenda_reminders_v3';
+  const STORAGE_BOOKINGS = 'petagenda_bookings_v4';
+  const STORAGE_SETTINGS = 'petagenda_settings_v4';
+  const STORAGE_REMINDERS = 'petagenda_reminders_v4';
 
   const SVG_ICONS = {
     paw: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/></svg>',
@@ -1228,7 +1325,7 @@
     sparkles: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>',
     scissors: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>',
     camera: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>',
-    whatsapp: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>',
+    whatsapp: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>',
     bell: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>',
     user: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
     clipboard: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>',
@@ -1293,6 +1390,7 @@
         turno: 'Manhã',
         status: 'Tomando Banho',
         retornoDias: 15,
+        retornoConfirmado: false,
         avisoNota: 'Lembrar retorno quinzenal',
         total: 80
       },
@@ -1313,6 +1411,7 @@
         turno: 'Manhã',
         status: 'Pronto para Retirada',
         retornoDias: 15,
+        retornoConfirmado: false,
         avisoNota: 'Hidratação + tosa higiênica',
         total: 105
       },
@@ -1333,6 +1432,7 @@
         turno: 'Tarde',
         status: 'Aguardando Chegada',
         retornoDias: 15,
+        retornoConfirmado: false,
         avisoNota: 'Táxi Dog agendado',
         total: 115
       }
@@ -1341,8 +1441,8 @@
 
   function getDefaultReminders() {
     return [
-      { id: 'rem-1', tutorNome: 'Patrícia Mendes', tutorFone: '14998112233', petNome: 'Luna', ultimoServico: 'Banho Completo', diasRetorno: 15 },
-      { id: 'rem-2', tutorNome: 'Lucas Pereira', tutorFone: '14998445566', petNome: 'Paçoca', ultimoServico: 'Banho + Tosa Higiênica', diasRetorno: 15 }
+      { id: 'rem-1', tutorNome: 'Patrícia Mendes', tutorFone: '14998112233', petNome: 'Luna', ultimoServico: 'Banho Completo', diasRetorno: 15, confirmado: false },
+      { id: 'rem-2', tutorNome: 'Lucas Pereira', tutorFone: '14998445566', petNome: 'Paçoca', ultimoServico: 'Banho + Tosa Higiênica', diasRetorno: 15, confirmado: false }
     ];
   }
 
@@ -1369,6 +1469,10 @@
     } catch (e) {
       showToast('Limite de armazenamento atingido. Remova fotos antigas.');
     }
+  }
+
+  function saveReminders() {
+    localStorage.setItem(STORAGE_REMINDERS, JSON.stringify(reminders));
   }
 
   function saveSettings() {
@@ -1575,6 +1679,7 @@
       turno,
       status: 'Aguardando Chegada',
       retornoDias: 15,
+      retornoConfirmado: false,
       avisoNota: '',
       total: calc.total
     };
@@ -1637,6 +1742,26 @@
     return 'st-pronto';
   }
 
+  function toggleCardReturnConfirmed(id) {
+    const item = bookings.find(b => b.id === id);
+    if (!item) return;
+    item.retornoConfirmado = !item.retornoConfirmado;
+    saveBookings();
+    renderShopPanel();
+    showToast(item.retornoConfirmado ? 'Lembrete confirmado!' : 'Lembrete reaberto.');
+  }
+
+  function cancelCardReturnReminder(id) {
+    const item = bookings.find(b => b.id === id);
+    if (!item) return;
+    if (!confirm(`Cancelar o aviso de retorno de ${item.petNome}?`)) return;
+    item.retornoDias = 0;
+    item.retornoConfirmado = false;
+    saveBookings();
+    renderShopPanel();
+    showToast('Aviso de retorno cancelado.');
+  }
+
   function renderShopPanel() {
     const todosCount = bookings.length;
     const atendimentoCount = bookings.filter(b => b.status !== 'Pronto para Retirada').length;
@@ -1687,15 +1812,35 @@
 
       const waHref = `https://wa.me/${waPhone}?text=${encodeURIComponent(msgStatus)}`;
 
-      const retornoDias = Number(b.retornoDias || 15);
-      const decorridos = daysSinceDate(b.data);
-      const restante = retornoDias - decorridos;
-      const isDue = restante <= 0;
-      const returnStatusTxt = isDue
-        ? `Aviso de retorno (${retornoDias}d) vencido / hoje`
-        : `Retorno em ${restante} dia(s) (${retornoDias}d)`;
-      const msgReturn = `Olá ${b.tutorNome}! Já se passaram ${decorridos} dia(s) (ciclo de ${retornoDias} dias) do atendimento do(a) ${b.petNome} no ${shopName}. Vamos agendar o próximo horário?`;
-      const returnWaHref = `https://wa.me/${waPhone}?text=${encodeURIComponent(msgReturn)}`;
+      const retornoDias = Number(b.retornoDias ?? 15);
+      let returnBoxHtml = '';
+      if (retornoDias > 0) {
+        const decorridos = daysSinceDate(b.data);
+        const restante = retornoDias - decorridos;
+        const isDue = restante <= 0;
+        const isConfirmed = Boolean(b.retornoConfirmado);
+        const boxStateClass = isConfirmed ? 'confirmed' : (isDue ? 'due' : '');
+        const returnStatusTxt = isConfirmed
+          ? `✅ Retorno confirmado (${retornoDias}d)`
+          : (isDue ? `🔔 Aviso de retorno (${retornoDias}d) vencido / hoje` : `🔔 Retorno em ${restante} dia(s) (${retornoDias}d)`);
+
+        const msgReturn = `Olá ${b.tutorNome}! Já se passaram ${decorridos} dia(s) (ciclo de ${retornoDias} dias) do atendimento do(a) ${b.petNome} no ${shopName}. Vamos agendar o próximo horário?`;
+        const returnWaHref = `https://wa.me/${waPhone}?text=${encodeURIComponent(msgReturn)}`;
+
+        returnBoxHtml = `
+          <div class="return-alert-box ${boxStateClass}">
+            <span>${returnStatusTxt}</span>
+            <div class="mini-ctrl-row">
+              <a href="${returnWaHref}" target="_blank" rel="noopener" class="mini-btn">WhatsApp</a>
+              <button type="button" class="mini-btn ${isConfirmed ? '' : 'ok'}" onclick="toggleCardReturnConfirmed('${b.id}')">
+                ${isConfirmed ? 'Reabrir' : 'Confirmar'}
+              </button>
+              <button type="button" class="mini-btn" onclick="openEditModal('${b.id}')">Editar</button>
+              <button type="button" class="mini-btn warn" onclick="cancelCardReturnReminder('${b.id}')">Cancelar</button>
+            </div>
+          </div>
+        `;
+      }
 
       const careHtml = (b.cuidados && b.cuidados.length)
         ? `<div class="care-badge-list">${b.cuidados.map(c => `<span class="care-badge">⚠️ ${c}</span>`).join('')}</div>`
@@ -1725,11 +1870,7 @@
             ${b.avisoNota ? `<div style="margin-top:4px; color:var(--teal-dark);"><strong>Nota/Aviso:</strong> ${b.avisoNota}</div>` : ''}
           </div>
 
-          <div class="return-alert-box ${isDue ? 'due' : ''}">
-            <span>🔔 ${returnStatusTxt}</span>
-            <a href="${returnWaHref}" target="_blank" rel="noopener" style="color:inherit; font-weight:800; text-decoration:underline;">Avisar retorno</a>
-          </div>
-
+          ${returnBoxHtml}
           ${careHtml}
 
           <div class="stage-grid">${stageButtonsHtml}</div>
@@ -1964,7 +2105,7 @@
     document.getElementById('e-pelo').value = b.pelo || 'Curto';
     document.getElementById('e-data').value = b.data || new Date().toISOString().split('T')[0];
     document.getElementById('e-turno').value = b.turno || 'Manhã';
-    document.getElementById('e-retorno-dias').value = b.retornoDias || 15;
+    document.getElementById('e-retorno-dias').value = b.retornoDias ?? 15;
     document.getElementById('e-aviso-nota').value = b.avisoNota || '';
 
     const srvBox = document.getElementById('e-services-list');
@@ -2022,7 +2163,8 @@
     const selectedIds = Array.from(document.querySelectorAll('.e-srv-chk:checked')).map(c => c.value);
     const cuidados = Array.from(document.querySelectorAll('#e-care-group .care-chip.active')).map(c => c.dataset.care);
     const calc = computeOrderTotal(porte, pelo, selectedIds);
-    const retornoDias = Math.max(1, parseInt(document.getElementById('e-retorno-dias').value, 10) || 15);
+    const rawDias = parseInt(document.getElementById('e-retorno-dias').value, 10);
+    const retornoDias = isNaN(rawDias) ? 15 : Math.max(0, rawDias);
     const avisoNota = document.getElementById('e-aviso-nota').value.trim();
 
     bookings[idx] = {
@@ -2048,23 +2190,117 @@
     showToast('Cliente, pet e aviso atualizados!');
   }
 
+  // =========================================================================
+  // LEMBRETES DE RETORNO: CONFIRMAR, EDITAR, CANCELAR E APAGAR
+  // =========================================================================
+  function toggleReminderConfirmed(id) {
+    const r = reminders.find(item => item.id === id);
+    if (!r) return;
+    r.confirmado = !r.confirmado;
+    saveReminders();
+    renderReminders();
+    showToast(r.confirmado ? 'Lembrete confirmado!' : 'Lembrete reaberto.');
+  }
+
+  function deleteReminderItem(id) {
+    if (!confirm('Apagar este lembrete de retorno?')) return;
+    reminders = reminders.filter(item => item.id !== id);
+    saveReminders();
+    renderReminders();
+    showToast('Lembrete apagado.');
+  }
+
+  function openReminderModal(id) {
+    if (id) {
+      const r = reminders.find(item => item.id === id);
+      if (!r) return;
+      document.getElementById('rem-modal-title').textContent = 'Editar Lembrete de Retorno';
+      document.getElementById('r-id').value = r.id;
+      document.getElementById('r-pet').value = r.petNome;
+      document.getElementById('r-tutor').value = r.tutorNome;
+      document.getElementById('r-fone').value = r.tutorFone;
+      document.getElementById('r-dias').value = r.diasRetorno || 15;
+      document.getElementById('r-servico').value = r.ultimoServico || '';
+    } else {
+      document.getElementById('rem-modal-title').textContent = 'Novo Lembrete de Retorno';
+      document.getElementById('r-id').value = '';
+      document.getElementById('r-pet').value = '';
+      document.getElementById('r-tutor').value = '';
+      document.getElementById('r-fone').value = '';
+      document.getElementById('r-dias').value = 15;
+      document.getElementById('r-servico').value = 'Banho Completo';
+    }
+    openModal('modal-reminder');
+  }
+
+  function saveReminderModal() {
+    const id = document.getElementById('r-id').value;
+    const petNome = document.getElementById('r-pet').value.trim();
+    const tutorNome = document.getElementById('r-tutor').value.trim();
+    const tutorFone = document.getElementById('r-fone').value.trim();
+    const diasRetorno = Math.max(1, parseInt(document.getElementById('r-dias').value, 10) || 15);
+    const ultimoServico = document.getElementById('r-servico').value.trim() || 'Banho Completo';
+
+    if (!petNome || !tutorNome || !tutorFone) {
+      showToast('Preencha pet, tutor e WhatsApp.');
+      return;
+    }
+
+    if (id) {
+      const idx = reminders.findIndex(item => item.id === id);
+      if (idx >= 0) {
+        reminders[idx] = { ...reminders[idx], petNome, tutorNome, tutorFone, diasRetorno, ultimoServico };
+      }
+      showToast('Lembrete atualizado!');
+    } else {
+      reminders.unshift({
+        id: 'rem-' + Date.now(),
+        petNome,
+        tutorNome,
+        tutorFone,
+        diasRetorno,
+        ultimoServico,
+        confirmado: false
+      });
+      showToast('Lembrete adicionado!');
+    }
+
+    saveReminders();
+    closeModal('modal-reminder');
+    renderReminders();
+  }
+
   function renderReminders() {
     const box = document.getElementById('reminders-list');
+    if (reminders.length === 0) {
+      box.innerHTML = `<div style="text-align:center; color:var(--muted); font-size:13px; padding:10px;">Nenhum lembrete ativo. Toque em "+ Novo Lembrete" para adicionar.</div>`;
+      hydrateIcons();
+      return;
+    }
     box.innerHTML = reminders.map(r => {
       const waPhone = formatWaNumber(r.tutorFone);
       const dias = r.diasRetorno || 15;
       const msg = `Olá ${r.tutorNome}! Já faz ${dias} dias desde o último banho do(a) ${r.petNome}. Vamos agendar o próximo horário para esta semana?`;
       const href = `https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}`;
+      const isConf = Boolean(r.confirmado);
+
       return `
-        <div class="reminder-item">
+        <div class="reminder-item ${isConf ? 'is-confirmed' : ''}">
           <div class="reminder-info">
-            <strong>${r.petNome} • Tutor: ${r.tutorNome}</strong>
-            <span>Último atendimento há ${dias} dias (${r.ultimoServico})</span>
+            <strong>${isConf ? '✅ ' : ''}${r.petNome} • Tutor: ${r.tutorNome}</strong>
+            <span>${isConf ? 'Confirmado / Avisado' : `Último atendimento há ${dias} dias`} (${r.ultimoServico})</span>
           </div>
-          <a href="${href}" target="_blank" rel="noopener" class="btn-sm-act btn-wa-card" style="flex:0 0 auto; text-decoration:none;">
-            <span data-ico="whatsapp"></span>
-            <span>Chamar no WhatsApp</span>
-          </a>
+          <div class="rem-actions">
+            <a href="${href}" target="_blank" rel="noopener" class="mini-btn ok" style="background:var(--green); border-color:var(--green);">
+              <span data-ico="whatsapp"></span>
+              <span>WhatsApp</span>
+            </a>
+            <button type="button" class="mini-btn ${isConf ? '' : 'ok'}" onclick="toggleReminderConfirmed('${r.id}')">
+              ${isConf ? 'Reabrir' : 'Confirmar'}
+            </button>
+            <button type="button" class="mini-btn" onclick="openReminderModal('${r.id}')">Editar</button>
+            <button type="button" class="mini-btn warn" onclick="deleteReminderItem('${r.id}')">Cancelar / Apagar</button>
+          </div>
         </div>
       `;
     }).join('');
@@ -2119,7 +2355,7 @@
     tutorPhotoBase64 = '';
     saveBookings();
     saveSettings();
-    localStorage.setItem(STORAGE_REMINDERS, JSON.stringify(reminders));
+    saveReminders();
     renderHeaderBrand();
     renderTutorPetAvatar();
     renderShopPanel();
