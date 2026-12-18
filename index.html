@@ -3,151 +3,119 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0f766e" />
-  <link rel="manifest" href="./manifest.json" />
-  <title>PetAgenda — Pet Shop & Banho e Tosa</title>
+  <title>PetAgenda — Agendamento & Cuidado</title>
   <style>
     :root {
-      --bg: #f4f9f8;
-      --surface: #ffffff;
-      --surface-soft: #eef6f5;
       --teal: #0f766e;
       --teal-dark: #115e59;
-      --teal-light: #e6f4f1;
+      --teal-light: #f0fdfa;
+      --teal-border: #99f6e4;
       --orange: #ea580c;
       --orange-soft: #fff7ed;
       --orange-border: #fed7aa;
-      --green: #16a34a;
-      --green-dark: #15803d;
-      --green-soft: #f0fdf4;
-      --green-border: #bbf7d0;
-      --amber: #d97706;
-      --amber-soft: #fffbeb;
-      --amber-border: #fde68a;
-      --red: #dc2626;
-      --red-soft: #fef2f2;
-      --text: #132a2e;
-      --text-sec: #3f5c61;
-      --muted: #6b8589;
-      --border: #d7e6e4;
-      --radius: 18px;
-      --radius-sm: 12px;
-      --shadow: 0 4px 16px rgba(15, 118, 110, 0.06);
-      --shadow-lg: 0 14px 34px rgba(19, 42, 46, 0.16);
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #15803d;
+      --success-bg: #f0fdf4;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+      --radius: 16px;
+      --shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
     body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding-bottom: 94px;
       line-height: 1.45;
+      padding-bottom: 92px;
     }
 
-    /* TOP HEADER */
+    /* Header */
     .topbar {
-      background: linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%);
-      color: #ffffff;
-      padding: 14px 16px;
       position: sticky;
       top: 0;
-      z-index: 40;
-      box-shadow: 0 4px 16px rgba(15, 118, 110, 0.18);
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
     }
 
-    .brand-box {
+    .brand {
       display: flex;
       align-items: center;
-      gap: 11px;
-      min-width: 0;
-    }
-
-    .brand-logo {
-      width: 44px;
-      height: 44px;
-      border-radius: 13px;
-      background: rgba(255, 255, 255, 0.16);
-      border: 1.5px solid rgba(255, 255, 255, 0.35);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      flex-shrink: 0;
-    }
-
-    .brand-logo img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .brand-name {
-      font-size: 17px;
+      gap: 8px;
       font-weight: 800;
-      letter-spacing: -0.3px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      font-size: 1.05rem;
+      color: var(--teal-dark);
+      letter-spacing: -0.02em;
     }
 
-    .brand-sub {
-      font-size: 11.5px;
-      color: #ccfbf1;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+    .brand-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--teal), #14b8a6);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
     }
 
-    .btn-top-cfg {
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.32);
-      color: #ffffff;
-      padding: 9px 12px;
-      border-radius: 12px;
-      font-size: 12.5px;
+    .mode-switch {
+      display: flex;
+      background: #f1f5f9;
+      padding: 3px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
       font-weight: 700;
+      color: var(--muted);
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      min-height: 40px;
-      flex-shrink: 0;
+      transition: 0.2s;
     }
 
-    .btn-top-cfg:active {
-      transform: scale(0.97);
+    .mode-btn.active {
+      background: var(--surface);
+      color: var(--teal-dark);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
     }
 
-    /* MAIN CONTENT */
-    main {
-      max-width: 740px;
+    /* Container */
+    .container {
+      max-width: 560px;
       margin: 0 auto;
       padding: 16px;
     }
 
-    .view-section {
-      display: none;
-      animation: fadeUp 0.18s ease;
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+      color: var(--text);
     }
 
-    .view-section.active {
-      display: block;
-    }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
+    .section-sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 14px;
     }
 
     .card {
@@ -159,2216 +127,1594 @@
       margin-bottom: 14px;
     }
 
-    .step-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--orange-soft);
-      color: var(--orange);
-      border: 1px solid var(--orange-border);
-      font-size: 11px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 8px;
+    /* Hero card */
+    .hero-card {
+      background: linear-gradient(135deg, var(--teal-light) 0%, #ffffff 100%);
+      border: 1.5px solid var(--teal-border);
+      position: relative;
+      overflow: hidden;
     }
 
-    .card-heading {
-      font-size: 15.5px;
-      font-weight: 800;
-      color: var(--teal-dark);
-      margin-bottom: 10px;
+    .hero-top {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .hero-label {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--teal-dark);
+    }
+
+    .status-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .st-pendente { background: #fef9c3; color: #854d0e; }
+    .st-confirmado { background: #dbeafe; color: #1e40af; }
+    .st-em_atendimento { background: var(--orange-soft); color: var(--orange); }
+    .st-pronto { background: var(--success-bg); color: var(--success); }
+    .st-concluido { background: #f1f5f9; color: #475569; }
+
+    .hero-body {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .pet-thumb {
+      width: 64px;
+      height: 64px;
+      border-radius: 14px;
+      object-fit: cover;
+      background: #e2e8f0;
+      display: grid;
+      place-items: center;
+      font-size: 1.6rem;
+      flex-shrink: 0;
+      border: 2px solid #fff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    }
+
+    .hero-info h3 {
+      font-size: 1rem;
+      font-weight: 800;
+      margin-bottom: 2px;
+    }
+
+    .hero-meta {
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: grid;
+      gap: 2px;
+    }
+
+    .hero-footer {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--teal-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .price-tag {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--teal-dark);
+    }
+
+    /* License Gate */
+    .license-card {
+      text-align: center;
+      padding: 26px 20px;
+    }
+
+    .license-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: var(--teal-light);
+      border: 1.5px solid var(--teal-border);
+      color: var(--teal-dark);
+      display: grid;
+      place-items: center;
+      font-size: 1.6rem;
+      margin: 0 auto 12px;
+    }
+
+    .license-msg {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .license-msg.error { background: var(--danger-bg); color: var(--danger); }
+    .license-msg.ok { background: var(--success-bg); color: var(--success); }
+
+    /* Forms */
+    label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 5px;
+    }
+
+    input[type="text"], input[type="tel"], input[type="date"], input[type="number"], select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+      margin-bottom: 12px;
+      font-family: inherit;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
     }
 
     .grid-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
+      gap: 10px;
     }
 
-    @media (max-width: 540px) {
-      .grid-2 {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    label.field-lbl {
-      display: block;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--text-sec);
-      margin-top: 10px;
-      margin-bottom: 5px;
-    }
-
-    input[type="text"],
-    input[type="tel"],
-    input[type="date"],
-    input[type="number"],
-    select,
-    textarea {
-      width: 100%;
-      min-height: 46px;
-      padding: 11px 13px;
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius-sm);
-      font-size: 14.5px;
-      color: var(--text);
-      background: #ffffff;
-      outline: none;
-      transition: 0.15s;
-    }
-
-    input:focus,
-    select:focus,
-    textarea:focus {
-      border-color: var(--teal);
-      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
-    }
-
-    /* PET PHOTO + NAME ROW */
-    .pet-identity-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-top: 10px;
-    }
-
-    .pet-avatar-preview {
-      width: 68px;
-      height: 68px;
-      border-radius: 50%;
-      background: var(--teal-light);
-      border: 2.5px solid var(--teal);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      flex-shrink: 0;
-      color: var(--teal);
-      font-weight: 800;
-    }
-
-    .pet-avatar-preview img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .btn-photo-outline {
-      min-height: 42px;
-      padding: 8px 12px;
-      border-radius: 10px;
-      border: 1.5px dashed var(--teal);
-      background: var(--teal-light);
-      color: var(--teal-dark);
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      margin-top: 6px;
-    }
-
-    /* SEGMENT PILLS */
-    .pill-group {
+    /* Grade de Horários (Slots) */
+    .slots-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 8px;
-      margin-top: 4px;
+      margin-bottom: 14px;
     }
 
-    .pill-group.cols-2 {
-      grid-template-columns: repeat(2, 1fr);
-    }
-
-    .pill-btn {
-      min-height: 46px;
+    .slot-btn {
       border: 1.5px solid var(--border);
-      background: #ffffff;
-      color: var(--text-sec);
-      border-radius: var(--radius-sm);
-      font-size: 13.5px;
+      background: #fff;
+      border-radius: 12px;
+      padding: 9px 4px;
+      font-size: 0.86rem;
       font-weight: 700;
+      color: var(--text);
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 8px 10px;
-      transition: 0.14s;
-    }
-
-    .pill-btn.active {
-      background: var(--teal-light);
-      border-color: var(--teal);
-      color: var(--teal-dark);
-      box-shadow: inset 0 0 0 1px var(--teal);
-    }
-
-    /* SERVICE CHECKBOXES */
-    .service-list {
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      margin-top: 6px;
-    }
-
-    .service-item {
-      display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 12px 13px;
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius-sm);
-      background: #ffffff;
-      cursor: pointer;
-      min-height: 52px;
-      transition: 0.14s;
-    }
-
-    .service-item.selected {
-      background: var(--teal-light);
-      border-color: var(--teal);
-    }
-
-    .service-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .service-item input[type="checkbox"] {
-      width: 20px;
-      height: 20px;
-      min-height: 20px;
-      accent-color: var(--teal);
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .service-name {
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .service-price {
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--orange);
-      background: var(--orange-soft);
-      border: 1px solid var(--orange-border);
-      padding: 4px 9px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    /* CARE TAGS */
-    .care-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-top: 6px;
-    }
-
-    .care-chip {
-      padding: 7px 11px;
-      border-radius: 999px;
-      border: 1.5px solid var(--border);
-      background: #ffffff;
-      color: var(--text-sec);
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      min-height: 36px;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .care-chip.active {
-      background: var(--orange-soft);
-      border-color: var(--orange);
-      color: var(--orange);
-    }
-
-    /* TOTAL SUMMARY CARD */
-    .total-box {
-      background: linear-gradient(135deg, #0f766e 0%, #134e4a 100%);
-      color: #ffffff;
-      border-radius: var(--radius);
-      padding: 16px;
-      box-shadow: var(--shadow);
-      margin-bottom: 14px;
-    }
-
-    .total-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 10px;
-    }
-
-    .total-label {
-      font-size: 13px;
-      font-weight: 700;
-      color: #ccfbf1;
-    }
-
-    .total-value {
-      font-size: 28px;
-      font-weight: 900;
-      color: #ffffff;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .total-sub {
-      font-size: 12px;
-      color: #99f6e4;
-      margin-top: 6px;
-    }
-
-    .btn-wa-main {
-      width: 100%;
-      min-height: 52px;
-      padding: 14px 18px;
-      border-radius: 14px;
-      border: none;
-      background: var(--green);
-      color: #ffffff;
-      font-size: 15px;
-      font-weight: 800;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      box-shadow: 0 8px 20px rgba(22, 163, 74, 0.28);
+      gap: 2px;
       transition: 0.15s;
+      font-family: inherit;
     }
 
-    .btn-wa-main:hover {
-      background: var(--green-dark);
+    .slot-btn small {
+      font-size: 0.65rem;
+      font-weight: 600;
+      color: var(--muted);
     }
 
-    .btn-wa-main:active {
-      transform: scale(0.98);
+    .slot-btn:hover:not(:disabled) {
+      border-color: var(--teal-border);
+      background: var(--teal-light);
     }
 
-    /* PAINEL DO PET SHOP */
-    .filter-tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .filter-tab {
-      min-height: 44px;
-      border-radius: 12px;
-      border: 1.5px solid var(--border);
-      background: var(--surface);
-      color: var(--text-sec);
-      font-size: 12.5px;
-      font-weight: 800;
-      cursor: pointer;
-      padding: 8px 6px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-    }
-
-    .filter-tab.active {
+    .slot-btn.selected {
       background: var(--teal);
       border-color: var(--teal);
-      color: #ffffff;
+      color: #fff;
     }
 
-    .pet-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 5px solid var(--teal);
-      border-radius: var(--radius);
-      padding: 15px;
+    .slot-btn.selected small { color: #ccfbf1; }
+
+    .slot-btn:disabled {
+      background: #f1f5f9;
+      border-color: #e2e8f0;
+      color: #94a3b8;
+      cursor: not-allowed;
+      text-decoration: line-through;
+    }
+
+    .slot-btn:disabled small { color: #cbd5e1; text-decoration: none; }
+
+    /* Chips */
+    .pet-selector {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
       margin-bottom: 12px;
-      box-shadow: var(--shadow);
     }
 
-    .pet-card.st-aguardando { border-left-color: var(--amber); }
-    .pet-card.st-banho { border-left-color: var(--teal); }
-    .pet-card.st-secando { border-left-color: var(--orange); }
-    .pet-card.st-pronto { border-left-color: var(--green); }
-
-    .pet-card-top {
+    .pet-chip {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      border-radius: 12px;
+      padding: 8px 12px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .pet-card-identity {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      min-width: 0;
-    }
-
-    .pet-card-thumb {
-      width: 54px;
-      height: 54px;
-      border-radius: 50%;
-      background: var(--teal-light);
-      border: 2px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      flex-shrink: 0;
-      color: var(--teal-dark);
-      font-weight: 800;
-    }
-
-    .pet-card-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .pet-card-name {
-      font-size: 16px;
-      font-weight: 800;
+      gap: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      font-size: 0.84rem;
+      font-weight: 700;
       color: var(--text);
     }
 
-    .pet-card-sub {
-      font-size: 12.5px;
-      color: var(--text-sec);
+    .pet-chip.selected {
+      border-color: var(--teal);
+      background: var(--teal-light);
+      color: var(--teal-dark);
+    }
+
+    .option-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      background: #fff;
+    }
+
+    .option-row input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--teal);
+      margin-right: 10px;
+    }
+
+    .option-left {
+      display: flex;
+      align-items: center;
+      font-size: 0.88rem;
       font-weight: 600;
     }
 
-    .status-pill {
-      padding: 5px 10px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 800;
-      white-space: nowrap;
-    }
-
-    .st-pill-aguardando { background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber-border); }
-    .st-pill-banho { background: var(--teal-light); color: var(--teal-dark); border: 1px solid #99f6e4; }
-    .st-pill-secando { background: var(--orange-soft); color: var(--orange); border: 1px solid var(--orange-border); }
-    .st-pill-pronto { background: var(--green-soft); color: var(--green-dark); border: 1px solid var(--green-border); }
-
-    .pet-services-box {
-      margin-top: 10px;
-      font-size: 12.5px;
-      color: var(--text-sec);
-      background: var(--surface-soft);
-      padding: 9px 11px;
-      border-radius: 10px;
-    }
-
-    .return-alert-box {
-      margin-top: 8px;
-      padding: 9px 11px;
-      border-radius: 10px;
-      font-size: 12px;
+    .option-price {
+      font-size: 0.82rem;
       font-weight: 700;
-      background: var(--teal-light);
       color: var(--teal-dark);
-      border: 1px solid #99f6e4;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
     }
 
-    .return-alert-box.due {
-      background: var(--orange-soft);
-      color: var(--orange);
-      border-color: var(--orange-border);
-    }
-
-    .return-alert-box.confirmed {
-      background: var(--green-soft);
-      color: var(--green-dark);
-      border-color: var(--green-border);
-    }
-
-    .mini-ctrl-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
-    }
-
-    .mini-btn {
-      padding: 5px 9px;
-      border-radius: 8px;
-      border: 1px solid rgba(0, 0, 0, 0.14);
-      background: #ffffff;
-      color: var(--text);
-      font-size: 11px;
-      font-weight: 800;
-      cursor: pointer;
-      min-height: 30px;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .mini-btn.ok {
-      background: var(--green);
-      color: #ffffff;
-      border-color: var(--green);
-    }
-
-    .mini-btn.warn {
-      background: var(--red-soft);
-      color: var(--red);
-      border-color: #fecaca;
-    }
-
-    .care-badge-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 8px;
-    }
-
-    .care-badge {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: var(--orange-soft);
-      color: var(--orange);
-      border: 1px solid var(--orange-border);
-    }
-
-    .stage-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 7px;
-      margin-top: 11px;
-    }
-
-    .stage-btn {
-      min-height: 40px;
-      padding: 7px 9px;
-      border-radius: 10px;
-      border: 1.5px solid var(--border);
-      background: #ffffff;
-      color: var(--text-sec);
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      text-align: center;
-    }
-
-    .stage-btn.active {
-      background: var(--teal);
-      border-color: var(--teal);
-      color: #ffffff;
-    }
-
-    /* BEFORE / AFTER SLOTS */
-    .ba-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 9px;
-      margin-top: 11px;
-    }
-
-    .ba-slot {
-      border: 1.5px dashed var(--border);
-      border-radius: 12px;
-      padding: 9px;
-      text-align: center;
-      background: var(--bg);
-      cursor: pointer;
-      min-height: 84px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-    }
-
-    .ba-slot img {
-      width: 100%;
-      height: 76px;
-      object-fit: cover;
-      border-radius: 8px;
-    }
-
-    .ba-slot-lbl {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--text-sec);
-    }
-
-    .card-actions-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    .btn-sm-act {
-      min-height: 42px;
-      padding: 9px 12px;
-      border-radius: 11px;
-      font-size: 12.5px;
-      font-weight: 800;
+    /* Buttons */
+    .btn {
       border: none;
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-size: 0.9rem;
+      font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
+      transition: 0.15s;
+      font-family: inherit;
     }
 
-    .btn-wa-card {
-      background: var(--green);
-      color: #ffffff;
-      flex: 1 1 170px;
-    }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.65; cursor: not-allowed; }
+    .btn-block { width: 100%; }
+    .btn-primary { background: var(--teal); color: #fff; }
+    .btn-primary:hover { background: var(--teal-dark); }
+    .btn-orange { background: var(--orange); color: #fff; }
+    .btn-outline { background: #fff; color: var(--teal-dark); border: 1.5px solid var(--teal-border); }
+    .btn-soft { background: #f1f5f9; color: #334155; }
+    .btn-danger { background: var(--danger-bg); color: var(--danger); border: 1px solid #fecaca; }
+    .btn-sm { padding: 7px 12px; font-size: 0.78rem; border-radius: 10px; }
 
-    .btn-ba-card {
-      background: var(--orange);
-      color: #ffffff;
-      flex: 1 1 150px;
-    }
-
-    .btn-edit-card {
-      background: var(--teal-light);
-      color: var(--teal-dark);
-      border: 1px solid #99f6e4;
-    }
-
-    .btn-del-card {
-      background: var(--red-soft);
-      color: var(--red);
-      border: 1px solid #fecaca;
-    }
-
-    /* REMINDERS (15 DAYS) */
-    .reminder-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 12px;
-      border: 1px solid var(--border);
+    /* Total Bar */
+    .total-box {
+      background: var(--orange-soft);
+      border: 1px solid var(--orange-border);
       border-radius: 12px;
-      background: var(--surface-soft);
-      margin-bottom: 9px;
-      flex-wrap: wrap;
-    }
-
-    .reminder-item.is-confirmed {
-      background: var(--green-soft);
-      border-color: var(--green-border);
-    }
-
-    .reminder-info strong {
-      font-size: 13.5px;
-      color: var(--text);
-      display: block;
-    }
-
-    .reminder-info span {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .rem-actions {
+      padding: 12px 14px;
       display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
+      justify-content: space-between;
       align-items: center;
+      margin: 12px 0;
     }
 
-    /* FOOTER RESET */
-    .footer-demo {
-      text-align: center;
-      margin-top: 20px;
-      padding: 12px;
-    }
+    .total-box span { font-size: 0.84rem; font-weight: 700; color: #9a3412; }
+    .total-box strong { font-size: 1.25rem; color: var(--orange); }
 
-    .btn-reset-subtle {
-      background: none;
-      border: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 700;
-      padding: 8px 14px;
-      border-radius: 999px;
-      cursor: pointer;
-      min-height: 36px;
-    }
-
-    /* BOTTOM TAB BAR */
-    .bottom-tabs {
+    /* Bottom Navigation */
+    .bottom-nav {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
-      background: #ffffff;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
       border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 12px calc(10px + env(safe-area-inset-bottom));
+      z-index: 40;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 6px 16px;
+      border-radius: 12px;
+      min-width: 82px;
+    }
+
+    .nav-btn.active {
+      color: var(--teal-dark);
+      background: var(--teal-light);
+    }
+
+    .nav-icon { font-size: 1.2rem; line-height: 1; }
+
+    /* Filters */
+    .filters {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+    }
+
+    .filter-pill {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .filter-pill.active {
+      background: var(--teal-dark);
+      color: #fff;
+      border-color: var(--teal-dark);
+    }
+
+    /* Before/After grid */
+    .ba-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      padding: 6px 10px 8px;
-      gap: 8px;
-      z-index: 45;
-      box-shadow: 0 -4px 16px rgba(19, 42, 46, 0.06);
+      gap: 10px;
+      margin: 10px 0;
     }
 
-    .bottom-tab-btn {
-      min-height: 50px;
-      border-radius: 13px;
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      font-size: 12.5px;
-      font-weight: 800;
-      cursor: pointer;
+    .ba-slot {
+      border: 1.5px dashed #cbd5e1;
+      border-radius: 12px;
+      background: #f8fafc;
+      height: 130px;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 7px;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 700;
     }
 
-    .bottom-tab-btn.active {
-      background: var(--teal-light);
-      color: var(--teal-dark);
+    .ba-slot img { width: 100%; height: 100%; object-fit: cover; }
+
+    .ba-tag {
+      position: absolute;
+      bottom: 6px;
+      left: 6px;
+      background: rgba(15, 23, 42, 0.72);
+      color: #fff;
+      font-size: 0.65rem;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-weight: 700;
     }
 
-    /* MODALS */
+    /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(19, 42, 46, 0.62);
-      backdrop-filter: blur(2px);
-      z-index: 100;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 60;
       display: none;
-      align-items: center;
+      align-items: flex-end;
       justify-content: center;
-      padding: 16px;
     }
 
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
 
-    .modal-panel {
-      background: #ffffff;
-      border-radius: 20px;
-      max-width: 520px;
+    .modal-sheet {
+      background: #fff;
       width: 100%;
+      max-width: 560px;
       max-height: 90vh;
       overflow-y: auto;
-      padding: 20px;
-      box-shadow: var(--shadow-lg);
-      border: 1px solid var(--border);
+      border-radius: 22px 22px 0 0;
+      padding: 18px 16px 28px;
+      box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.14);
     }
 
-    .modal-top {
+    .modal-header {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
+      align-items: center;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
     }
 
-    .modal-top h3 {
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--teal-dark);
+    .hidden { display: none !important; }
+    .muted { color: var(--muted); font-size: 0.82rem; }
+    .row-between { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .mt-8 { margin-top: 8px; }
+    .mt-12 { margin-top: 12px; }
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
     }
-
-    .btn-close-x {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
+    .stat-box {
+      background: #fff;
       border: 1px solid var(--border);
-      background: var(--surface-soft);
-      color: var(--text);
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .ba-preview-box {
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 12px;
       padding: 10px;
       text-align: center;
     }
-
-    .ba-preview-box img {
-      width: 100%;
-      border-radius: 10px;
-      display: block;
-    }
-
-    .ba-tip-txt {
-      font-size: 12px;
-      color: var(--text-sec);
-      margin-top: 8px;
-      line-height: 1.4;
-    }
-
-    .toast {
-      position: fixed;
-      top: 72px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--text);
-      color: #ffffff;
-      padding: 10px 16px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 700;
-      z-index: 200;
-      opacity: 0;
-      pointer-events: none;
-      transition: 0.2s;
-      white-space: nowrap;
-      box-shadow: var(--shadow-lg);
-    }
-
-    .toast.show {
-      opacity: 1;
-    }
+    .stat-num { font-size: 1.2rem; font-weight: 800; color: var(--teal-dark); }
+    .stat-lbl { font-size: 0.7rem; font-weight: 700; color: var(--muted); }
   </style>
 </head>
 <body>
 
-<div id="toast" class="toast"></div>
+  <!-- TOPO -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">🐾</div>
+      <span id="headerBrandName">PetAgenda</span>
+    </div>
+    <div class="mode-switch" role="tablist">
+      <button class="mode-btn active" id="btnModeTutor" onclick="setMode('tutor')">Tutor</button>
+      <button class="mode-btn" id="btnModeShop" onclick="setMode('shop')">Pet Shop</button>
+    </div>
+  </header>
 
-<header class="topbar">
-  <div class="brand-box">
-    <div class="brand-logo" id="header-logo-box"></div>
-    <div style="min-width:0;">
-      <div class="brand-name" id="header-shop-name">PetAgenda</div>
-      <div class="brand-sub">Pet Shop &amp; Banho e Tosa</div>
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main class="container">
+
+    <!-- ==================== MODO TUTOR (LIVRE, SEM SENHA) ==================== -->
+    <div id="viewTutor">
+
+      <!-- ABA 1: HISTÓRICO -->
+      <section id="tutorTabHistorico">
+        <h2 class="section-title">Meus Agendamentos</h2>
+        <p class="section-sub">Acompanhe o próximo banho e o histórico dos seus pets.</p>
+
+        <div id="heroProximo"></div>
+
+        <h3 style="font-size:0.92rem; margin: 16px 0 8px; color:#334155;">Histórico anterior</h3>
+        <div id="listaHistorico"></div>
+      </section>
+
+      <!-- ABA 2: AGENDAR -->
+      <section id="tutorTabAgendar" class="hidden">
+        <h2 class="section-title">Novo Agendamento</h2>
+        <p class="section-sub">Escolha o pet, o dia e o horário livre.</p>
+
+        <div class="card">
+          <label>1. Escolha o pet</label>
+          <div class="pet-selector" id="petSelectorChips"></div>
+
+          <div class="grid-2">
+            <div>
+              <label>Porte</label>
+              <select id="agPorte" onchange="recalcularTotal()">
+                <option value="P">Pequeno (50,00)</option>
+                <option value="M" selected>Médio (65,00)</option>
+                <option value="G">Grande (85,00)</option>
+              </select>
+            </div>
+            <div>
+              <label>Pelagem</label>
+              <select id="agPelagem" onchange="recalcularTotal()">
+                <option value="curta">Curta (+0,00)</option>
+                <option value="longa">Longa (+10,00)</option>
+              </select>
+            </div>
+          </div>
+
+          <label>2. Opcionais</label>
+          <div id="listaOpcionaisForm"></div>
+
+          <div class="mt-8">
+            <label>3. Escolha a data</label>
+            <input type="date" id="agData" onchange="renderGradeHorarios()" />
+          </div>
+
+          <label>4. Escolha o horário disponível</label>
+          <div class="slots-grid" id="gradeHorarios"></div>
+
+          <label>Observações (alergias, comportamento)</label>
+          <textarea id="agObs" rows="2" placeholder="Ex.: Alérgico a perfume forte, dócil..."></textarea>
+
+          <div class="total-box">
+            <span>Total estimado</span>
+            <strong id="agTotal">65,00</strong>
+          </div>
+
+          <button class="btn btn-primary btn-block" onclick="confirmarAgendamento()">
+            Confirmar e enviar no WhatsApp
+          </button>
+        </div>
+      </section>
+
+      <!-- ABA 3: MEUS PETS / PERFIL -->
+      <section id="tutorTabPets" class="hidden">
+        <h2 class="section-title">Meus Pets & Perfil</h2>
+        <p class="section-sub">Mantenha os dados prontos para agilizar os próximos banhos.</p>
+
+        <div class="card">
+          <div class="row-between" style="margin-bottom:8px;">
+            <strong style="font-size:0.95rem;">Seus dados</strong>
+          </div>
+          <div class="grid-2">
+            <div>
+              <label>Nome</label>
+              <input type="text" id="perfilTutorNome" />
+            </div>
+            <div>
+              <label>WhatsApp</label>
+              <input type="tel" id="perfilTutorWpp" />
+            </div>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="salvarPerfilTutor()">Salvar perfil</button>
+        </div>
+
+        <div class="row-between" style="margin: 14px 0 8px;">
+          <strong style="font-size:0.95rem;">Pets cadastrados</strong>
+          <button class="btn btn-primary btn-sm" onclick="abrirModalNovoPet()">+ Novo pet</button>
+        </div>
+        <div id="listaPetsTutor"></div>
+      </section>
+    </div>
+
+    <!-- ==================== TRAVA DE LICENÇA (PET SHOP) ==================== -->
+    <div id="viewLicenseGate" class="hidden">
+      <div class="card license-card">
+        <div class="license-icon">🔒</div>
+        <h2 class="section-title">Acesso do Pet Shop</h2>
+        <p class="section-sub">Informe a sua chave de licença para liberar o painel de gestão neste aparelho.</p>
+
+        <input type="text" id="inputChaveLicenca" placeholder="Ex.: PET-DEMO-01" style="text-align:center; font-weight:700; text-transform:uppercase; letter-spacing:0.06em;" />
+
+        <button class="btn btn-primary btn-block" id="btnValidarChave" onclick="ativarLicenca()">
+          Ativar licença
+        </button>
+
+        <div id="licenseMsg" class="hidden"></div>
+
+        <p class="muted mt-12">ID deste aparelho: <strong id="lblDeviceId"></strong></p>
+      </div>
+    </div>
+
+    <!-- ==================== MODO PET SHOP (LIBERADO PELA LICENÇA) ==================== -->
+    <div id="viewShop" class="hidden">
+
+      <!-- SHOP ABA 1: AGENDA DO DIA -->
+      <section id="shopTabAgenda">
+        <div class="row-between" style="margin-bottom:10px;">
+          <div>
+            <h2 class="section-title">Painel do Pet Shop</h2>
+            <p class="section-sub" style="margin-bottom:0;">Toques rápidos para gerenciar o banho & tosa.</p>
+          </div>
+          <button class="btn btn-soft btn-sm" onclick="resetarDemo()" title="Restaurar dados de exemplo">Reset</button>
+        </div>
+
+        <div class="stats-bar" id="shopStats"></div>
+        <div class="filters" id="shopFilters"></div>
+        <div id="listaShopAgenda"></div>
+      </section>
+
+      <!-- SHOP ABA 2: RETORNOS 15 DIAS -->
+      <section id="shopTabRetornos" class="hidden">
+        <h2 class="section-title">Retornos (15 dias)</h2>
+        <p class="section-sub">Pets que já passaram do prazo ideal de retorno para novo banho.</p>
+        <div id="listaRetornos"></div>
+      </section>
+
+      <!-- SHOP ABA 3: AJUSTES -->
+      <section id="shopTabAjustes" class="hidden">
+        <h2 class="section-title">Ajustes do Pet Shop</h2>
+        <p class="section-sub">Configure a grade de horários e gerencie sua licença.</p>
+        <div class="card">
+          <label>Nome do Pet Shop</label>
+          <input type="text" id="cfgNome" />
+          <label>WhatsApp (com DDD, só números)</label>
+          <input type="tel" id="cfgWpp" placeholder="5514991321870" />
+          <div class="grid-2">
+            <div>
+              <label>Intervalo da grade</label>
+              <select id="cfgIntervalo">
+                <option value="30">A cada 30 min</option>
+                <option value="60">A cada 1 hora</option>
+                <option value="90">A cada 1h30</option>
+              </select>
+            </div>
+            <div>
+              <label>Vagas por horário</label>
+              <input type="number" id="cfgCapacidade" min="1" max="10" />
+            </div>
+          </div>
+          <button class="btn btn-primary btn-block" onclick="salvarConfigShop()">Salvar ajustes</button>
+        </div>
+
+        <div class="card">
+          <div class="row-between">
+            <div>
+              <strong style="font-size:0.9rem;">Licença ativa</strong>
+              <div class="muted" id="cfgInfoLicenca">—</div>
+              <div class="muted" id="cfgValidadeLicenca" style="font-size:0.75rem; margin-top:2px;"></div>
+            </div>
+            <button class="btn btn-danger btn-sm" onclick="desconectarLicenca()">Sair / Bloquear</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- NAVEGAÇÃO INFERIOR FIXA -->
+  <nav class="bottom-nav" id="bottomNav"></nav>
+
+  <!-- MODAL DETALHE DO ATENDIMENTO / ANTES & DEPOIS -->
+  <div class="modal-backdrop" id="modalDetalhe">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <strong id="modalTitulo">Detalhes do Atendimento</strong>
+        <button class="btn btn-soft btn-sm" onclick="fecharModal('modalDetalhe')">Fechar</button>
+      </div>
+      <div id="modalCorpo"></div>
     </div>
   </div>
-  <button type="button" class="btn-top-cfg" onclick="openSettingsModal()">
-    <span data-ico="settings"></span>
-    <span>Config</span>
-  </button>
-</header>
 
-<main>
-  <!-- ABA 1: ÁREA DO TUTOR -->
-  <section id="view-tutor" class="view-section active">
-    <div class="card">
-      <div class="step-badge"><span data-ico="sparkles"></span> Passo 1 • Seus Dados e do Pet</div>
-      <div class="card-heading"><span>Cadastro Rápido</span></div>
-
+  <!-- MODAL NOVO PET -->
+  <div class="modal-backdrop" id="modalNovoPet">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <strong>Cadastrar Pet</strong>
+        <button class="btn btn-soft btn-sm" onclick="fecharModal('modalNovoPet')">Fechar</button>
+      </div>
+      <label>Nome do pet</label>
+      <input type="text" id="npNome" placeholder="Ex.: Mel" />
       <div class="grid-2">
         <div>
-          <label class="field-lbl" for="t-tutor-nome">Nome do Tutor *</label>
-          <input type="text" id="t-tutor-nome" placeholder="Ex: Camila Rocha" />
+          <label>Espécie</label>
+          <select id="npEspecie">
+            <option value="cao">Cão</option>
+            <option value="gato">Gato</option>
+          </select>
         </div>
         <div>
-          <label class="field-lbl" for="t-tutor-fone">Telefone / WhatsApp com DDD *</label>
-          <input type="tel" id="t-tutor-fone" placeholder="Ex: 14998887766" />
+          <label>Porte</label>
+          <select id="npPorte">
+            <option value="P">Pequeno</option>
+            <option value="M" selected>Médio</option>
+            <option value="G">Grande</option>
+          </select>
         </div>
       </div>
-
-      <div class="pet-identity-row">
-        <div class="pet-avatar-preview" id="t-pet-avatar"></div>
-        <div style="flex:1; min-width:0;">
-          <label class="field-lbl" for="t-pet-nome" style="margin-top:0;">Nome do Pet *</label>
-          <input type="text" id="t-pet-nome" placeholder="Ex: Pipoca" />
-          <button type="button" class="btn-photo-outline" onclick="document.getElementById('t-pet-photo-input').click()">
-            <span data-ico="camera"></span>
-            <span>Foto do Pet (opcional — câmera ou galeria)</span>
-          </button>
-          <input type="file" id="t-pet-photo-input" accept="image/*" capture="environment" style="display:none;" onchange="handleTutorPetPhoto(this)" />
-        </div>
-      </div>
-
-      <label class="field-lbl">Espécie do Pet</label>
-      <div class="pill-group cols-2" id="t-especie-group">
-        <button type="button" class="pill-btn active" data-val="Cão" onclick="selectPill('t-especie-group', 'Cão', recalcTutor)">🐶 Cão</button>
-        <button type="button" class="pill-btn" data-val="Gato" onclick="selectPill('t-especie-group', 'Gato', recalcTutor)">🐱 Gato</button>
-      </div>
-
-      <label class="field-lbl">Porte do Pet (altera o valor base)</label>
-      <div class="pill-group" id="t-porte-group">
-        <button type="button" class="pill-btn active" data-val="Pequeno" onclick="selectPill('t-porte-group', 'Pequeno', recalcTutor)">Pequeno</button>
-        <button type="button" class="pill-btn" data-val="Médio" onclick="selectPill('t-porte-group', 'Médio', recalcTutor)">Médio</button>
-        <button type="button" class="pill-btn" data-val="Grande" onclick="selectPill('t-porte-group', 'Grande', recalcTutor)">Grande</button>
-      </div>
-
-      <label class="field-lbl">Tipo de Pelo</label>
-      <div class="pill-group cols-2" id="t-pelo-group">
-        <button type="button" class="pill-btn active" data-val="Curto" onclick="selectPill('t-pelo-group', 'Curto', recalcTutor)">Pelo Curto</button>
-        <button type="button" class="pill-btn" data-val="Longo" onclick="selectPill('t-pelo-group', 'Longo', recalcTutor)">Pelo Longo (+ R$ 10)</button>
-      </div>
-
-      <label class="field-lbl">Cuidados Especiais (opcional)</label>
-      <div class="care-tags" id="t-care-group"></div>
+      <label>Pelagem</label>
+      <select id="npPelagem">
+        <option value="curta">Curta</option>
+        <option value="longa">Longa</option>
+      </select>
+      <label>Observações</label>
+      <textarea id="npObs" rows="2" placeholder="Ex.: Medo de secador alto..."></textarea>
+      <button class="btn btn-primary btn-block" onclick="salvarNovoPet()">Salvar Pet</button>
     </div>
-
-    <div class="card">
-      <div class="step-badge"><span data-ico="scissors"></span> Passo 2 • Serviços e Horário</div>
-      <div class="card-heading"><span>Escolha os Serviços</span></div>
-      <div class="service-list" id="t-services-list"></div>
-
-      <div class="grid-2" style="margin-top: 8px;">
-        <div>
-          <label class="field-lbl" for="t-data">Data Desejada</label>
-          <input type="date" id="t-data" />
-        </div>
-        <div>
-          <label class="field-lbl">Turno Desejado</label>
-          <div class="pill-group cols-2" id="t-turno-group">
-            <button type="button" class="pill-btn active" data-val="Manhã" onclick="selectPill('t-turno-group', 'Manhã')">☀️ Manhã</button>
-            <button type="button" class="pill-btn" data-val="Tarde" onclick="selectPill('t-turno-group', 'Tarde')">🌤️ Tarde</button>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="total-box">
-      <div class="total-row">
-        <span class="total-label">Valor Total Estimado</span>
-        <span class="total-value" id="t-total-display">R$ 50,00</span>
-      </div>
-      <div class="total-sub" id="t-resumo-sub">Pequeno • Pelo Curto • Banho Completo</div>
-    </div>
-
-    <button type="button" class="btn-wa-main" onclick="submitTutorBooking()">
-      <span data-ico="whatsapp"></span>
-      <span>Solicitar Agendamento no WhatsApp</span>
-    </button>
-  </section>
-
-  <!-- ABA 2: PAINEL DO PET SHOP -->
-  <section id="view-shop" class="view-section">
-    <div class="filter-tabs">
-      <button type="button" class="filter-tab active" data-filter="TODOS" onclick="setShopFilter('TODOS')">
-        Todos <span id="cnt-todos">(0)</span>
-      </button>
-      <button type="button" class="filter-tab" data-filter="ATENDIMENTO" onclick="setShopFilter('ATENDIMENTO')">
-        Em Atendimento <span id="cnt-atendimento">(0)</span>
-      </button>
-      <button type="button" class="filter-tab" data-filter="PRONTOS" onclick="setShopFilter('PRONTOS')">
-        Prontos <span id="cnt-prontos">(0)</span>
-      </button>
-    </div>
-
-    <div id="shop-cards-container"></div>
-
-    <div class="card" style="margin-top: 16px;">
-      <div class="card-heading">
-        <span><span data-ico="bell"></span> Lembretes de Retorno (15 dias)</span>
-        <button type="button" class="mini-btn ok" onclick="openReminderModal()">+ Novo Lembrete</button>
-      </div>
-      <div id="reminders-list"></div>
-    </div>
-  </section>
-
-  <div class="footer-demo">
-    <button type="button" class="btn-reset-subtle" onclick="resetDemoData()">
-      Resetar Dados de Demonstração
-    </button>
   </div>
-</main>
 
-<!-- BARRA INFERIOR DE NAVEGAÇÃO -->
-<nav class="bottom-tabs">
-  <button type="button" class="bottom-tab-btn active" id="nav-tutor" onclick="switchTab('tutor')">
-    <span data-ico="user"></span>
-    <span>Área do Tutor</span>
-  </button>
-  <button type="button" class="bottom-tab-btn" id="nav-shop" onclick="switchTab('shop')">
-    <span data-ico="clipboard"></span>
-    <span>Painel do Pet Shop</span>
-  </button>
-</nav>
+  <canvas id="canvasCard" width="1080" height="720" class="hidden"></canvas>
 
-<!-- MODAL: EDITAR AGENDAMENTO E AVISO DE RETORNO NO PAINEL -->
-<div class="modal-backdrop" id="modal-edit">
-  <div class="modal-panel">
-    <div class="modal-top">
-      <h3>Editar Cliente, Pet e Aviso</h3>
-      <button type="button" class="btn-close-x" onclick="closeModal('modal-edit')">✕</button>
-    </div>
-    <input type="hidden" id="e-id" />
-    <div class="grid-2">
-      <div>
-        <label class="field-lbl" for="e-tutor">Nome do Tutor</label>
-        <input type="text" id="e-tutor" />
-      </div>
-      <div>
-        <label class="field-lbl" for="e-fone">WhatsApp (com DDD)</label>
-        <input type="tel" id="e-fone" />
-      </div>
-    </div>
-    <div class="grid-2">
-      <div>
-        <label class="field-lbl" for="e-pet">Nome do Pet</label>
-        <input type="text" id="e-pet" />
-      </div>
-      <div>
-        <label class="field-lbl" for="e-especie">Espécie</label>
-        <select id="e-especie">
-          <option value="Cão">Cão</option>
-          <option value="Gato">Gato</option>
-        </select>
-      </div>
-    </div>
-    <div class="grid-2">
-      <div>
-        <label class="field-lbl" for="e-porte">Porte</label>
-        <select id="e-porte" onchange="recalcEditModal()">
-          <option value="Pequeno">Pequeno</option>
-          <option value="Médio">Médio</option>
-          <option value="Grande">Grande</option>
-        </select>
-      </div>
-      <div>
-        <label class="field-lbl" for="e-pelo">Tipo de Pelo</label>
-        <select id="e-pelo" onchange="recalcEditModal()">
-          <option value="Curto">Curto</option>
-          <option value="Longo">Longo (+ R$ 10)</option>
-        </select>
-      </div>
-    </div>
-    <div class="grid-2">
-      <div>
-        <label class="field-lbl" for="e-data">Data do Atendimento</label>
-        <input type="date" id="e-data" />
-      </div>
-      <div>
-        <label class="field-lbl" for="e-turno">Turno</label>
-        <select id="e-turno">
-          <option value="Manhã">Manhã</option>
-          <option value="Tarde">Tarde</option>
-        </select>
-      </div>
-    </div>
-    <div class="grid-2">
-      <div>
-        <label class="field-lbl" for="e-retorno-dias">Aviso de Retorno (dias — 0 = sem aviso)</label>
-        <input type="number" id="e-retorno-dias" min="0" max="180" value="15" />
-      </div>
-      <div>
-        <label class="field-lbl" for="e-aviso-nota">Observação do Aviso / Cliente</label>
-        <input type="text" id="e-aviso-nota" placeholder="Ex: Retorno banho + unhas" />
-      </div>
-    </div>
-    <label class="field-lbl">Serviços</label>
-    <div class="service-list" id="e-services-list"></div>
-    <label class="field-lbl">Cuidados Especiais</label>
-    <div class="care-tags" id="e-care-group"></div>
-    <div class="total-box" style="margin-top: 12px; padding: 12px 14px;">
-      <div class="total-row">
-        <span class="total-label">Novo Total Estimado</span>
-        <span class="total-value" id="e-total-display" style="font-size: 22px;">R$ 50,00</span>
-      </div>
-    </div>
-    <button type="button" class="btn-wa-main" style="background: var(--teal); box-shadow: none;" onclick="saveEditedBooking()">
-      Salvar Alterações
-    </button>
-  </div>
-</div>
+  <script>
+    /* ================= CONFIGURAÇÃO DA LICENÇA (FIREBASE) ================= */
+    const FIREBASE_DB_URL = 'https://marcos-tce-default-rtdb.firebaseio.com';
+    const LICENSE_KEY_STORE = 'petagenda_licenca_chave';
+    const DEVICE_ID_STORE = 'petagenda_device_id';
 
-<!-- MODAL: NOVO / EDITAR LEMBRETE DE RETORNO -->
-<div class="modal-backdrop" id="modal-reminder">
-  <div class="modal-panel">
-    <div class="modal-top">
-      <h3 id="rem-modal-title">Editar Lembrete de Retorno</h3>
-      <button type="button" class="btn-close-x" onclick="closeModal('modal-reminder')">✕</button>
-    </div>
-    <input type="hidden" id="r-id" />
-    <div class="grid-2">
-      <div>
-        <label class="field-lbl" for="r-pet">Nome do Pet *</label>
-        <input type="text" id="r-pet" placeholder="Ex: Luna" />
-      </div>
-      <div>
-        <label class="field-lbl" for="r-tutor">Nome do Tutor *</label>
-        <input type="text" id="r-tutor" placeholder="Ex: Patrícia Mendes" />
-      </div>
-    </div>
-    <div class="grid-2">
-      <div>
-        <label class="field-lbl" for="r-fone">WhatsApp (com DDD) *</label>
-        <input type="tel" id="r-fone" placeholder="Ex: 14998112233" />
-      </div>
-      <div>
-        <label class="field-lbl" for="r-dias">Ciclo do Lembrete (dias)</label>
-        <input type="number" id="r-dias" min="1" max="180" value="15" />
-      </div>
-    </div>
-    <label class="field-lbl" for="r-servico">Último Serviço / Motivo</label>
-    <input type="text" id="r-servico" placeholder="Ex: Banho Completo" />
-    <button type="button" class="btn-wa-main" style="background: var(--teal); box-shadow: none; margin-top: 16px;" onclick="saveReminderModal()">
-      Salvar Lembrete
-    </button>
-  </div>
-</div>
-
-<!-- MODAL: CARD ANTES E DEPOIS -->
-<div class="modal-backdrop" id="modal-ba">
-  <div class="modal-panel">
-    <div class="modal-top">
-      <h3>Card Antes e Depois</h3>
-      <button type="button" class="btn-close-x" onclick="closeModal('modal-ba')">✕</button>
-    </div>
-    <div class="ba-preview-box">
-      <img id="ba-canvas-preview" alt="Card Antes e Depois" />
-    </div>
-    <p class="ba-tip-txt">
-      No celular, toque no botão abaixo para abrir o compartilhamento direto do WhatsApp. Se estiver na prévia e o download for bloqueado, segure o dedo na imagem acima para <strong>Compartilhar</strong> ou <strong>Salvar imagem</strong>.
-    </p>
-    <button type="button" class="btn-wa-main" style="margin-top: 12px;" onclick="shareOrDownloadBeforeAfter()">
-      <span data-ico="download"></span>
-      <span>Enviar / Baixar Card no WhatsApp</span>
-    </button>
-  </div>
-</div>
-
-<!-- MODAL: CONFIGURAÇÕES DO PET SHOP -->
-<div class="modal-backdrop" id="modal-settings">
-  <div class="modal-panel">
-    <div class="modal-top">
-      <h3>Configurações do Pet Shop</h3>
-      <button type="button" class="btn-close-x" onclick="closeModal('modal-settings')">✕</button>
-    </div>
-    <label class="field-lbl" for="cfg-shop-name">Nome do Pet Shop</label>
-    <input type="text" id="cfg-shop-name" />
-    <label class="field-lbl" for="cfg-shop-wa">WhatsApp da Loja (com DDI + DDD, só números)</label>
-    <input type="tel" id="cfg-shop-wa" placeholder="5514999999999" />
-
-    <label class="field-lbl">Logotipo do Pet Shop (opcional)</label>
-    <div style="display:flex; align-items:center; gap:12px; margin-top:4px;">
-      <div class="pet-avatar-preview" id="cfg-logo-preview" style="border-radius:12px;"></div>
-      <div style="display:flex; flex-direction:column; gap:6px;">
-        <button type="button" class="btn-photo-outline" style="margin-top:0;" onclick="document.getElementById('cfg-logo-input').click()">
-          <span data-ico="camera"></span>
-          <span>Escolher Logo</span>
-        </button>
-        <button type="button" class="btn-reset-subtle" onclick="clearShopLogo()">Usar Ícone Padrão</button>
-      </div>
-      <input type="file" id="cfg-logo-input" accept="image/*" style="display:none;" onchange="handleShopLogoUpload(this)" />
-    </div>
-
-    <button type="button" class="btn-wa-main" style="background: var(--teal); box-shadow: none; margin-top: 16px;" onclick="saveSettingsModal()">
-      Salvar Configurações
-    </button>
-  </div>
-</div>
-
-<script>
-  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
-    });
-  }
-
-  const WHATSAPP_LOJA_PADRAO = '5514999999999';
-  const NOME_LOJA_PADRAO = 'PetAgenda';
-
-  const PRECOS_CONFIG = {
-    banhoBase: {
-      'Pequeno': 50,
-      'Médio': 65,
-      'Grande': 85
-    },
-    peloLongoExtra: 10,
-    servicos: [
-      { id: 'banho', nome: 'Banho Completo', precoPorPorte: { 'Pequeno': 50, 'Médio': 65, 'Grande': 85 }, precoFixo: null },
-      { id: 'higienica', nome: 'Tosa Higiênica', precoPorPorte: null, precoFixo: 20 },
-      { id: 'geral', nome: 'Tosa Geral', precoPorPorte: null, precoFixo: 40 },
-      { id: 'hidratacao', nome: 'Hidratação de Pelos', precoPorPorte: null, precoFixo: 25 },
-      { id: 'unhas', nome: 'Corte de Unhas', precoPorPorte: null, precoFixo: 15 },
-      { id: 'taxi', nome: 'Táxi Dog - Buscar e Levar', precoPorPorte: null, precoFixo: 20 }
-    ],
-    cuidados: ['Idoso', 'Medroso / Reativo', 'Pele Sensível', 'Nó / Embaraço']
-  };
-
-  const STAGES = [
-    'Aguardando Chegada',
-    'Tomando Banho',
-    'Secando / Tosa',
-    'Pronto para Retirada'
-  ];
-
-  const STORAGE_BOOKINGS = 'petagenda_bookings_v4';
-  const STORAGE_SETTINGS = 'petagenda_settings_v4';
-  const STORAGE_REMINDERS = 'petagenda_reminders_v4';
-
-  const SVG_ICONS = {
-    paw: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/></svg>',
-    settings: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>',
-    sparkles: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>',
-    scissors: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>',
-    camera: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>',
-    whatsapp: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>',
-    bell: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>',
-    user: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
-    clipboard: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>',
-    images: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>',
-    edit: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>',
-    trash: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>',
-    download: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>'
-  };
-
-  function hydrateIcons() {
-    document.querySelectorAll('[data-ico]').forEach(el => {
-      const key = el.getAttribute('data-ico');
-      if (SVG_ICONS[key]) el.innerHTML = SVG_ICONS[key];
-    });
-  }
-
-  function showToast(msg) {
-    const t = document.getElementById('toast');
-    t.textContent = msg;
-    t.classList.add('show');
-    clearTimeout(window._toastTimer);
-    window._toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
-  }
-
-  function formatBRL(val) {
-    return Number(val || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-  }
-
-  function formatWaNumber(raw) {
-    const digits = String(raw || '').replace(/\D/g, '');
-    if (!digits) return '';
-    return digits.startsWith('55') ? digits : '55' + digits;
-  }
-
-  function daysSinceDate(dateStr) {
-    if (!dateStr) return 0;
-    const parts = dateStr.split('-').map(Number);
-    if (parts.length !== 3) return 0;
-    const d0 = new Date(parts[0], parts[1] - 1, parts[2]);
-    const now = new Date();
-    const d1 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    return Math.max(0, Math.round((d1 - d0) / 86400000));
-  }
-
-  function getDefaultBookings() {
-    const today = new Date().toISOString().split('T')[0];
-    return [
-      {
-        id: 'demo-thor',
-        tutorNome: 'Mariana Souza',
-        tutorFone: '14991234567',
-        petNome: 'Thor',
-        especie: 'Cão',
-        porte: 'Médio',
-        pelo: 'Curto',
-        petFoto: '',
-        fotoAntes: '',
-        fotoDepois: '',
-        servicosIds: ['banho', 'unhas'],
-        cuidados: ['Medroso / Reativo'],
-        data: today,
-        turno: 'Manhã',
-        status: 'Tomando Banho',
-        retornoDias: 15,
-        retornoConfirmado: false,
-        avisoNota: 'Lembrar retorno quinzenal',
-        total: 80
-      },
-      {
-        id: 'demo-mel',
-        tutorNome: 'Rafael Lima',
-        tutorFone: '14997654321',
-        petNome: 'Mel',
-        especie: 'Cão',
-        porte: 'Pequeno',
-        pelo: 'Longo',
-        petFoto: '',
-        fotoAntes: '',
-        fotoDepois: '',
-        servicosIds: ['banho', 'higienica', 'hidratacao'],
-        cuidados: ['Nó / Embaraço'],
-        data: today,
-        turno: 'Manhã',
-        status: 'Pronto para Retirada',
-        retornoDias: 15,
-        retornoConfirmado: false,
-        avisoNota: 'Hidratação + tosa higiênica',
-        total: 105
-      },
-      {
-        id: 'demo-bob',
-        tutorNome: 'Fernanda Alves',
-        tutorFone: '14996543210',
-        petNome: 'Bob',
-        especie: 'Cão',
-        porte: 'Grande',
-        pelo: 'Longo',
-        petFoto: '',
-        fotoAntes: '',
-        fotoDepois: '',
-        servicosIds: ['banho', 'taxi'],
-        cuidados: ['Idoso'],
-        data: today,
-        turno: 'Tarde',
-        status: 'Aguardando Chegada',
-        retornoDias: 15,
-        retornoConfirmado: false,
-        avisoNota: 'Táxi Dog agendado',
-        total: 115
+    function getDeviceId() {
+      let id = localStorage.getItem(DEVICE_ID_STORE);
+      if (!id) {
+        id = 'DEV-' + Math.random().toString(36).slice(2, 10).toUpperCase();
+        localStorage.setItem(DEVICE_ID_STORE, id);
       }
-    ];
-  }
-
-  function getDefaultReminders() {
-    return [
-      { id: 'rem-1', tutorNome: 'Patrícia Mendes', tutorFone: '14998112233', petNome: 'Luna', ultimoServico: 'Banho Completo', diasRetorno: 15, confirmado: false },
-      { id: 'rem-2', tutorNome: 'Lucas Pereira', tutorFone: '14998445566', petNome: 'Paçoca', ultimoServico: 'Banho + Tosa Higiênica', diasRetorno: 15, confirmado: false }
-    ];
-  }
-
-  function getDefaultSettings() {
-    return {
-      shopName: NOME_LOJA_PADRAO,
-      shopWa: WHATSAPP_LOJA_PADRAO,
-      shopLogo: ''
-    };
-  }
-
-  let settings = JSON.parse(localStorage.getItem(STORAGE_SETTINGS) || 'null') || getDefaultSettings();
-  let bookings = JSON.parse(localStorage.getItem(STORAGE_BOOKINGS) || 'null') || getDefaultBookings();
-  let reminders = JSON.parse(localStorage.getItem(STORAGE_REMINDERS) || 'null') || getDefaultReminders();
-
-  let tutorPhotoBase64 = '';
-  let currentShopFilter = 'TODOS';
-  let activeBaBookingId = null;
-  let activeBaDataUrl = '';
-
-  function saveBookings() {
-    try {
-      localStorage.setItem(STORAGE_BOOKINGS, JSON.stringify(bookings));
-    } catch (e) {
-      showToast('Limite de armazenamento atingido. Remova fotos antigas.');
+      return id;
     }
-  }
 
-  function saveReminders() {
-    localStorage.setItem(STORAGE_REMINDERS, JSON.stringify(reminders));
-  }
-
-  function saveSettings() {
-    try {
-      localStorage.setItem(STORAGE_SETTINGS, JSON.stringify(settings));
-    } catch (e) {
-      showToast('Não foi possível salvar a logo localmente.');
+    function showLicenseMsg(texto, tipo) {
+      const el = document.getElementById('licenseMsg');
+      el.textContent = texto;
+      el.className = `license-msg ${tipo}`;
     }
-  }
 
-  function compressImageFile(file, maxSize, quality, callback) {
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = function (ev) {
-      const img = new Image();
-      img.onload = function () {
-        const canvas = document.createElement('canvas');
-        let w = img.width;
-        let h = img.height;
-        if (w > h && w > maxSize) {
-          h = Math.round((h * maxSize) / w);
-          w = maxSize;
-        } else if (h >= w && h > maxSize) {
-          w = Math.round((w * maxSize) / h);
-          h = maxSize;
+    async function verificarLicencaNoFirebase(chave, vincularSeVazio) {
+      const url = `${FIREBASE_DB_URL}/licencas/${encodeURIComponent(chave)}.json`;
+      const resp = await fetch(url);
+      if (!resp.ok) throw new Error('Falha ao conectar ao servidor de licenças.');
+      const reg = await resp.json();
+
+      if (!reg) return { ok: false, msg: 'Chave de licença não encontrada.' };
+      if (reg.ativa !== true) return { ok: false, msg: 'Esta licença está desativada ou pendente de regularização.' };
+
+      // Verifica validade se o campo expiraEm estiver preenchido (formato AAAA-MM-DD)
+      if (reg.expiraEm && typeof reg.expiraEm === 'string' && reg.expiraEm.trim() !== '') {
+        const exp = reg.expiraEm.trim();
+        const hoje = new Date().toISOString().slice(0, 10);
+        if (hoje > exp) {
+          return { ok: false, msg: `Período de teste expirado em ${fmtDataBR(exp)}. Entre em contato para renovar.` };
         }
-        canvas.width = w;
-        canvas.height = h;
-        const ctx = canvas.getContext('2d');
-        ctx.drawImage(img, 0, 0, w, h);
-        callback(canvas.toDataURL('image/jpeg', quality));
+      }
+
+      const myDev = getDeviceId();
+      if (reg.deviceId && reg.deviceId !== myDev) {
+        return { ok: false, msg: 'Esta chave já está vinculada a outro aparelho.' };
+      }
+
+      if (!reg.deviceId && vincularSeVazio) {
+        await fetch(`${FIREBASE_DB_URL}/licencas/${encodeURIComponent(chave)}/deviceId.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(myDev)
+        });
+      }
+
+      return {
+        ok: true,
+        cliente: reg.cliente || 'Cliente',
+        expiraEm: (reg.expiraEm && reg.expiraEm.trim()) ? reg.expiraEm.trim() : ''
       };
-      img.src = ev.target.result;
-    };
-    reader.readAsDataURL(file);
-  }
-
-  function renderHeaderBrand() {
-    document.getElementById('header-shop-name').textContent = settings.shopName || NOME_LOJA_PADRAO;
-    const box = document.getElementById('header-logo-box');
-    if (settings.shopLogo) {
-      box.innerHTML = `<img src="${settings.shopLogo}" alt="Logo" />`;
-    } else {
-      box.innerHTML = SVG_ICONS.paw;
     }
-  }
 
-  function switchTab(tabName) {
-    document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
-    document.querySelectorAll('.bottom-tab-btn').forEach(b => b.classList.remove('active'));
-    document.getElementById('view-' + tabName).classList.add('active');
-    document.getElementById('nav-' + tabName).classList.add('active');
-    if (tabName === 'shop') {
-      renderShopPanel();
-      renderReminders();
-    }
-  }
+    async function ativarLicenca() {
+      const input = document.getElementById('inputChaveLicenca');
+      const btn = document.getElementById('btnValidarChave');
+      const chave = input.value.trim().toUpperCase();
+      if (!chave) return showLicenseMsg('Digite a chave de licença.', 'error');
 
-  function openModal(id) {
-    document.getElementById(id).classList.add('open');
-  }
-
-  function closeModal(id) {
-    document.getElementById(id).classList.remove('open');
-  }
-
-  function selectPill(groupId, value, afterFn) {
-    const group = document.getElementById(groupId);
-    group.querySelectorAll('.pill-btn').forEach(btn => {
-      btn.classList.toggle('active', btn.dataset.val === value);
-    });
-    if (typeof afterFn === 'function') afterFn();
-  }
-
-  function getSelectedPill(groupId) {
-    const active = document.querySelector(`#${groupId} .pill-btn.active`);
-    return active ? active.dataset.val : '';
-  }
-
-  function renderTutorFormControls() {
-    const srvBox = document.getElementById('t-services-list');
-    srvBox.innerHTML = PRECOS_CONFIG.servicos.map((s, idx) => {
-      const checked = idx === 0 ? 'checked' : '';
-      return `
-        <label class="service-item ${idx === 0 ? 'selected' : ''}" id="t-srv-lbl-${s.id}">
-          <div class="service-left">
-            <input type="checkbox" class="t-srv-chk" value="${s.id}" ${checked} onchange="onTutorServiceToggle('${s.id}', this.checked)" />
-            <span class="service-name">${s.nome}</span>
-          </div>
-          <span class="service-price" id="t-srv-price-${s.id}">R$ 0,00</span>
-        </label>
-      `;
-    }).join('');
-
-    const careBox = document.getElementById('t-care-group');
-    careBox.innerHTML = PRECOS_CONFIG.cuidados.map(tag => `
-      <button type="button" class="care-chip" data-care="${tag}" onclick="this.classList.toggle('active')">${tag}</button>
-    `).join('');
-
-    renderTutorPetAvatar();
-    recalcTutor();
-  }
-
-  function renderTutorPetAvatar() {
-    const box = document.getElementById('t-pet-avatar');
-    if (tutorPhotoBase64) {
-      box.innerHTML = `<img src="${tutorPhotoBase64}" alt="Foto do Pet" />`;
-    } else {
-      box.innerHTML = SVG_ICONS.paw;
-    }
-  }
-
-  function handleTutorPetPhoto(input) {
-    const file = input.files && input.files[0];
-    if (!file) return;
-    compressImageFile(file, 420, 0.78, dataUrl => {
-      tutorPhotoBase64 = dataUrl;
-      renderTutorPetAvatar();
-      showToast('Foto do pet anexada!');
-    });
-  }
-
-  function onTutorServiceToggle(id, isChecked) {
-    const lbl = document.getElementById('t-srv-lbl-' + id);
-    if (lbl) lbl.classList.toggle('selected', isChecked);
-    recalcTutor();
-  }
-
-  function computeOrderTotal(porte, pelo, selectedIds) {
-    const peloExtra = pelo === 'Longo' ? PRECOS_CONFIG.peloLongoExtra : 0;
-    let total = peloExtra;
-    const nomes = [];
-
-    PRECOS_CONFIG.servicos.forEach(s => {
-      if (selectedIds.includes(s.id)) {
-        const unit = s.precoPorPorte ? (s.precoPorPorte[porte] || 0) : (s.precoFixo || 0);
-        total += unit;
-        nomes.push(s.nome);
+      btn.disabled = true;
+      btn.textContent = 'Validando...';
+      try {
+        const res = await verificarLicencaNoFirebase(chave, true);
+        if (!res.ok) {
+          showLicenseMsg(res.msg, 'error');
+        } else {
+          localStorage.setItem(LICENSE_KEY_STORE, chave);
+          state.licenseActive = true;
+          state.licenseKey = chave;
+          state.licenseClient = res.cliente;
+          state.licenseExp = res.expiraEm;
+          showLicenseMsg(`Licença ativada para ${res.cliente}!`, 'ok');
+          setTimeout(() => renderAll(), 450);
+        }
+      } catch (err) {
+        showLicenseMsg('Erro de conexão. Verifique a internet e a URL do Firebase.', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Ativar licença';
       }
+    }
+
+    async function checarLicencaSalva() {
+      const chave = localStorage.getItem(LICENSE_KEY_STORE);
+      if (!chave) {
+        state.licenseActive = false;
+        return false;
+      }
+      try {
+        const res = await verificarLicencaNoFirebase(chave, false);
+        state.licenseActive = res.ok;
+        state.licenseKey = res.ok ? chave : '';
+        state.licenseClient = res.ok ? res.cliente : '';
+        state.licenseExp = res.ok ? res.expiraEm : '';
+        if (!res.ok) {
+          localStorage.removeItem(LICENSE_KEY_STORE);
+          showLicenseMsg(res.msg, 'error');
+        }
+        return res.ok;
+      } catch (e) {
+        state.licenseActive = true;
+        state.licenseKey = chave;
+        return true;
+      }
+    }
+
+    function desconectarLicenca() {
+      if (confirm('Deseja bloquear o painel neste aparelho?')) {
+        localStorage.removeItem(LICENSE_KEY_STORE);
+        state.licenseActive = false;
+        state.licenseKey = '';
+        state.licenseExp = '';
+        renderAll();
+      }
+    }
+
+    /* ================= DADOS DO APP ================= */
+    const STORAGE_KEY = 'petagenda_v4_locked';
+
+    const STATUS_LABEL = {
+      pendente: 'Pendente',
+      confirmado: 'Confirmado',
+      em_atendimento: 'Em Banho',
+      pronto: 'Pronto p/ Retirada',
+      concluido: 'Concluído'
+    };
+
+    const STATUS_NEXT = {
+      pendente: { next: 'confirmado', label: 'Confirmar' },
+      confirmado: { next: 'em_atendimento', label: 'Iniciar Banho' },
+      em_atendimento: { next: 'pronto', label: 'Marcar Pronto' },
+      pronto: { next: 'concluido', label: 'Finalizar' }
+    };
+
+    const DEFAULT_DATA = () => ({
+      petshop_config: {
+        id: 'pet_001',
+        nome: 'PetAgenda Banho & Tosa',
+        whatsapp: '5514991321870',
+        intervalo_minutos: 60,
+        capacidade_por_horario: 1,
+        precos_base: { P: 50, M: 65, G: 85 },
+        acrescimo_pelagem_longa: 10,
+        opcionais: [
+          { id: 'opc_hidra', nome: 'Hidratação', valor: 20 },
+          { id: 'opc_unha', nome: 'Corte de unhas', valor: 15 },
+          { id: 'opc_tosa_hig', nome: 'Tosa higiênica', valor: 25 }
+        ],
+        dias_retorno_padrao: 15
+      },
+      tutores: [
+        { id: 'tut_001', nome: 'Marcos Lisboa', whatsapp: '5514991321870' }
+      ],
+      pets: [
+        { id: 'pet_101', tutor_id: 'tut_001', nome: 'Thor', especie: 'cao', porte: 'M', pelagem: 'longa', foto_url: '', observacoes: 'Alérgico a perfume forte.' },
+        { id: 'pet_102', tutor_id: 'tut_001', nome: 'Nina', especie: 'gato', porte: 'P', pelagem: 'curta', foto_url: '', observacoes: 'Dócil, usar toalha morna.' }
+      ],
+      agendamentos: [
+        {
+          id: 'agd_501',
+          tutor_id: 'tut_001',
+          pet_id: 'pet_101',
+          data: new Date().toISOString().slice(0, 10),
+          horario: '09:00',
+          servico_base: 'Banho Completo',
+          opcionais_selecionados: [{ id: 'opc_hidra', nome: 'Hidratação', valor: 20 }],
+          valor_total: 95,
+          status: 'confirmado',
+          foto_antes_url: '',
+          foto_depois_url: '',
+          obs: 'Alérgico a perfume forte.'
+        },
+        {
+          id: 'agd_499',
+          tutor_id: 'tut_001',
+          pet_id: 'pet_102',
+          data: '2026-12-01',
+          horario: '14:00',
+          servico_base: 'Banho Completo',
+          opcionais_selecionados: [],
+          valor_total: 50,
+          status: 'concluido',
+          foto_antes_url: '',
+          foto_depois_url: '',
+          obs: ''
+        }
+      ]
     });
 
-    return { total, nomes, peloExtra };
-  }
+    let state = {
+      mode: 'tutor',
+      tutorTab: 'historico',
+      shopTab: 'agenda',
+      shopFilter: 'todos',
+      selectedPetId: null,
+      selectedHorario: '',
+      licenseActive: false,
+      licenseKey: '',
+      licenseClient: '',
+      licenseExp: '',
+      data: loadData()
+    };
 
-  function recalcTutor() {
-    const porte = getSelectedPill('t-porte-group') || 'Pequeno';
-    const pelo = getSelectedPill('t-pelo-group') || 'Curto';
-    const selectedIds = Array.from(document.querySelectorAll('.t-srv-chk:checked')).map(c => c.value);
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : DEFAULT_DATA();
+      } catch (e) {
+        return DEFAULT_DATA();
+      }
+    }
 
-    PRECOS_CONFIG.servicos.forEach(s => {
-      const priceEl = document.getElementById('t-srv-price-' + s.id);
-      if (!priceEl) return;
-      if (s.precoPorPorte) {
-        priceEl.textContent = formatBRL(s.precoPorPorte[porte] || 0);
+    function saveData() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state.data));
+    }
+
+    function resetarDemo() {
+      if (confirm('Restaurar os dados de demonstração do PetAgenda?')) {
+        state.data = DEFAULT_DATA();
+        saveData();
+        renderAll();
+      }
+    }
+
+    function fmtMoeda(v) {
+      return Number(v || 0).toFixed(2).replace('.', ',');
+    }
+
+    function fmtDataBR(iso) {
+      if (!iso) return '';
+      const [y, m, d] = iso.split('-');
+      return `${d}/${m}/${y}`;
+    }
+
+    function getPet(id) {
+      return state.data.pets.find(p => p.id === id) || { nome: 'Pet', especie: 'cao', porte: 'M', pelagem: 'curta', foto_url: '' };
+    }
+
+    function getTutor(id) {
+      return state.data.tutores.find(t => t.id === id) || state.data.tutores[0];
+    }
+
+    /* ================= GERAÇÃO DA GRADE DE HORÁRIOS ================= */
+    function gerarListaHorarios() {
+      const passo = Number(state.data.petshop_config.intervalo_minutos) || 60;
+      const horarios = [];
+      const blocos = [
+        [8 * 60, 11 * 60 + 30],
+        [13 * 60, 17 * 60]
+      ];
+      blocos.forEach(([ini, fim]) => {
+        for (let min = ini; min <= fim; min += passo) {
+          const h = String(Math.floor(min / 60)).padStart(2, '0');
+          const m = String(min % 60).padStart(2, '0');
+          horarios.push(`${h}:${m}`);
+        }
+      });
+      return horarios;
+    }
+
+    function contarOcupacao(dataIso, horario) {
+      return state.data.agendamentos.filter(a => a.data === dataIso && a.horario === horario && a.status !== 'concluido').length;
+    }
+
+    function renderGradeHorarios() {
+      const dataIso = document.getElementById('agData').value;
+      const cap = Number(state.data.petshop_config.capacidade_por_horario) || 1;
+      const grid = document.getElementById('gradeHorarios');
+      const lista = gerarListaHorarios();
+
+      if (state.selectedHorario && contarOcupacao(dataIso, state.selectedHorario) >= cap) {
+        state.selectedHorario = '';
+      }
+
+      grid.innerHTML = lista.map(h => {
+        const usados = contarOcupacao(dataIso, h);
+        const livres = cap - usados;
+        const lotado = livres <= 0;
+        const sel = state.selectedHorario === h;
+        const sub = lotado ? 'Lotado' : (cap > 1 ? `${livres} livre${livres > 1 ? 's' : ''}` : 'Livre');
+        return `
+          <button type="button" class="slot-btn ${sel ? 'selected' : ''}" ${lotado ? 'disabled' : ''} onclick="selecionarHorario('${h}')">
+            <span>${h}</span>
+            <small>${sub}</small>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selecionarHorario(h) {
+      state.selectedHorario = h;
+      renderGradeHorarios();
+    }
+
+    /* ================= NAVEGAÇÃO ================= */
+    async function setMode(mode) {
+      state.mode = mode;
+      document.getElementById('btnModeTutor').classList.toggle('active', mode === 'tutor');
+      document.getElementById('btnModeShop').classList.toggle('active', mode === 'shop');
+
+      if (mode === 'shop') {
+        document.getElementById('lblDeviceId').textContent = getDeviceId();
+        await checarLicencaSalva();
+      }
+      renderAll();
+    }
+
+    function setTutorTab(tab) {
+      state.tutorTab = tab;
+      document.getElementById('tutorTabHistorico').classList.toggle('hidden', tab !== 'historico');
+      document.getElementById('tutorTabAgendar').classList.toggle('hidden', tab !== 'agendar');
+      document.getElementById('tutorTabPets').classList.toggle('hidden', tab !== 'pets');
+      renderBottomNav();
+      if (tab === 'agendar') renderFormAgendar();
+      if (tab === 'historico') renderHistorico();
+      if (tab === 'pets') renderPetsTutor();
+    }
+
+    function setShopTab(tab) {
+      state.shopTab = tab;
+      document.getElementById('shopTabAgenda').classList.toggle('hidden', tab !== 'agenda');
+      document.getElementById('shopTabRetornos').classList.toggle('hidden', tab !== 'retornos');
+      document.getElementById('shopTabAjustes').classList.toggle('hidden', tab !== 'ajustes');
+      renderBottomNav();
+      if (tab === 'agenda') renderShopAgenda();
+      if (tab === 'retornos') renderRetornos();
+      if (tab === 'ajustes') renderAjustesShop();
+    }
+
+    function renderBottomNav() {
+      const nav = document.getElementById('bottomNav');
+      if (state.mode === 'shop' && !state.licenseActive) {
+        nav.innerHTML = '';
+        return;
+      }
+
+      if (state.mode === 'tutor') {
+        nav.innerHTML = `
+          <button class="nav-btn ${state.tutorTab === 'agendar' ? 'active' : ''}" onclick="setTutorTab('agendar')">
+            <span class="nav-icon">📅</span><span>Agendar</span>
+          </button>
+          <button class="nav-btn ${state.tutorTab === 'historico' ? 'active' : ''}" onclick="setTutorTab('historico')">
+            <span class="nav-icon">🕒</span><span>Histórico</span>
+          </button>
+          <button class="nav-btn ${state.tutorTab === 'pets' ? 'active' : ''}" onclick="setTutorTab('pets')">
+            <span class="nav-icon">🐾</span><span>Meus Pets</span>
+          </button>
+        `;
       } else {
-        priceEl.textContent = `+ ${formatBRL(s.precoFixo || 0)}`;
+        nav.innerHTML = `
+          <button class="nav-btn ${state.shopTab === 'agenda' ? 'active' : ''}" onclick="setShopTab('agenda')">
+            <span class="nav-icon">📋</span><span>Agenda</span>
+          </button>
+          <button class="nav-btn ${state.shopTab === 'retornos' ? 'active' : ''}" onclick="setShopTab('retornos')">
+            <span class="nav-icon">🔁</span><span>Retornos</span>
+          </button>
+          <button class="nav-btn ${state.shopTab === 'ajustes' ? 'active' : ''}" onclick="setShopTab('ajustes')">
+            <span class="nav-icon">⚙️</span><span>Ajustes</span>
+          </button>
+        `;
       }
-    });
-
-    const calc = computeOrderTotal(porte, pelo, selectedIds);
-    document.getElementById('t-total-display').textContent = formatBRL(calc.total);
-
-    const peloTxt = pelo === 'Longo' ? `Pelo Longo (+ ${formatBRL(PRECOS_CONFIG.peloLongoExtra)})` : 'Pelo Curto';
-    const srvTxt = calc.nomes.length ? calc.nomes.join(', ') : 'Nenhum serviço marcado';
-    document.getElementById('t-resumo-sub').textContent = `${porte} • ${peloTxt} • ${srvTxt}`;
-  }
-
-  function submitTutorBooking() {
-    const tutorNome = document.getElementById('t-tutor-nome').value.trim();
-    const tutorFone = document.getElementById('t-tutor-fone').value.trim();
-    const petNome = document.getElementById('t-pet-nome').value.trim();
-    const especie = getSelectedPill('t-especie-group') || 'Cão';
-    const porte = getSelectedPill('t-porte-group') || 'Pequeno';
-    const pelo = getSelectedPill('t-pelo-group') || 'Curto';
-    const data = document.getElementById('t-data').value || new Date().toISOString().split('T')[0];
-    const turno = getSelectedPill('t-turno-group') || 'Manhã';
-    const selectedIds = Array.from(document.querySelectorAll('.t-srv-chk:checked')).map(c => c.value);
-    const cuidados = Array.from(document.querySelectorAll('#t-care-group .care-chip.active')).map(c => c.dataset.care);
-
-    if (!tutorNome || !tutorFone || !petNome) {
-      showToast('Preencha o nome do tutor, WhatsApp e nome do pet.');
-      return;
-    }
-    if (selectedIds.length === 0) {
-      showToast('Selecione pelo menos um serviço.');
-      return;
     }
 
-    const calc = computeOrderTotal(porte, pelo, selectedIds);
-    const newBooking = {
-      id: 'bk-' + Date.now(),
-      tutorNome,
-      tutorFone,
-      petNome,
-      especie,
-      porte,
-      pelo,
-      petFoto: tutorPhotoBase64,
-      fotoAntes: '',
-      fotoDepois: '',
-      servicosIds: selectedIds,
-      cuidados,
-      data,
-      turno,
-      status: 'Aguardando Chegada',
-      retornoDias: 15,
-      retornoConfirmado: false,
-      avisoNota: '',
-      total: calc.total
-    };
+    /* ================= TUTOR: HISTÓRICO ================= */
+    function renderHistorico() {
+      const hero = document.getElementById('heroProximo');
+      const lista = document.getElementById('listaHistorico');
+      const ativos = state.data.agendamentos
+        .filter(a => a.status !== 'concluido')
+        .sort((a, b) => (a.data + a.horario).localeCompare(b.data + b.horario));
+      const concluidos = state.data.agendamentos
+        .filter(a => a.status === 'concluido')
+        .sort((a, b) => (b.data + b.horario).localeCompare(a.data + a.horario));
 
-    bookings.unshift(newBooking);
-    saveBookings();
+      if (ativos.length > 0) {
+        const a = ativos[0];
+        const pet = getPet(a.pet_id);
+        const thumb = pet.foto_url
+          ? `<img src="${pet.foto_url}" class="pet-thumb" alt="${pet.nome}">`
+          : `<div class="pet-thumb">${pet.especie === 'gato' ? '🐱' : '🐶'}</div>`;
 
-    const shopName = settings.shopName || NOME_LOJA_PADRAO;
-    const shopWa = (settings.shopWa || WHATSAPP_LOJA_PADRAO).replace(/\D/g, '');
-    const dataBr = data.split('-').reverse().join('/');
-    const peloLinha = pelo === 'Longo' ? `Longo (+ R$ 10,00)` : `Curto`;
-
-    const msg =
-      `Olá *${shopName}*! Gostaria de solicitar um agendamento:
-
-` +
-      `👤 *Tutor:* ${tutorNome} (${tutorFone})
-` +
-      `🐾 *Pet:* ${petNome} (${especie})
-` +
-      `📏 *Porte:* ${porte} | *Pelo:* ${peloLinha}
-` +
-      `✂️ *Serviços:* ${calc.nomes.join(', ')}
-` +
-      `📅 *Data e Turno:* ${dataBr} — ${turno}
-` +
-      (cuidados.length ? `⚠️ *Cuidados:* ${cuidados.join(', ')}
-` : '') +
-      `💰 *Valor Total Estimado:* ${formatBRL(calc.total)}`;
-
-    const waUrl = `https://wa.me/${shopWa}?text=${encodeURIComponent(msg)}`;
-    window.open(waUrl, '_blank');
-
-    showToast('Pedido salvo como Aguardando Chegada!');
-    document.getElementById('t-pet-nome').value = '';
-    tutorPhotoBase64 = '';
-    renderTutorPetAvatar();
-    document.querySelectorAll('#t-care-group .care-chip').forEach(c => c.classList.remove('active'));
-  }
-
-  function setShopFilter(filterKey) {
-    currentShopFilter = filterKey;
-    document.querySelectorAll('.filter-tab').forEach(btn => {
-      btn.classList.toggle('active', btn.dataset.filter === filterKey);
-    });
-    renderShopPanel();
-  }
-
-  function getStatusPillClass(status) {
-    if (status === 'Aguardando Chegada') return 'st-pill-aguardando';
-    if (status === 'Tomando Banho') return 'st-pill-banho';
-    if (status === 'Secando / Tosa') return 'st-pill-secando';
-    return 'st-pill-pronto';
-  }
-
-  function getCardBorderClass(status) {
-    if (status === 'Aguardando Chegada') return 'st-aguardando';
-    if (status === 'Tomando Banho') return 'st-banho';
-    if (status === 'Secando / Tosa') return 'st-secando';
-    return 'st-pronto';
-  }
-
-  function toggleCardReturnConfirmed(id) {
-    const item = bookings.find(b => b.id === id);
-    if (!item) return;
-    item.retornoConfirmado = !item.retornoConfirmado;
-    saveBookings();
-    renderShopPanel();
-    showToast(item.retornoConfirmado ? 'Lembrete confirmado!' : 'Lembrete reaberto.');
-  }
-
-  function cancelCardReturnReminder(id) {
-    const item = bookings.find(b => b.id === id);
-    if (!item) return;
-    if (!confirm(`Cancelar o aviso de retorno de ${item.petNome}?`)) return;
-    item.retornoDias = 0;
-    item.retornoConfirmado = false;
-    saveBookings();
-    renderShopPanel();
-    showToast('Aviso de retorno cancelado.');
-  }
-
-  function renderShopPanel() {
-    const todosCount = bookings.length;
-    const atendimentoCount = bookings.filter(b => b.status !== 'Pronto para Retirada').length;
-    const prontosCount = bookings.filter(b => b.status === 'Pronto para Retirada').length;
-
-    document.getElementById('cnt-todos').textContent = `(${todosCount})`;
-    document.getElementById('cnt-atendimento').textContent = `(${atendimentoCount})`;
-    document.getElementById('cnt-prontos').textContent = `(${prontosCount})`;
-
-    const filtered = bookings.filter(b => {
-      if (currentShopFilter === 'ATENDIMENTO') return b.status !== 'Pronto para Retirada';
-      if (currentShopFilter === 'PRONTOS') return b.status === 'Pronto para Retirada';
-      return true;
-    });
-
-    const container = document.getElementById('shop-cards-container');
-    if (filtered.length === 0) {
-      container.innerHTML = `<div class="card" style="text-align:center; color:var(--muted);">Nenhum pet nesta categoria no momento.</div>`;
-      hydrateIcons();
-      return;
-    }
-
-    const shopName = settings.shopName || NOME_LOJA_PADRAO;
-
-    container.innerHTML = filtered.map(b => {
-      const srvNames = PRECOS_CONFIG.servicos
-        .filter(s => (b.servicosIds || []).includes(s.id))
-        .map(s => s.nome);
-
-      const avatarHtml = b.petFoto
-        ? `<img src="${b.petFoto}" alt="${b.petNome}" />`
-        : SVG_ICONS.paw;
-
-      const antesHtml = b.fotoAntes
-        ? `<img src="${b.fotoAntes}" alt="Antes" /><span class="ba-slot-lbl">Trocar Foto Antes</span>`
-        : `<span data-ico="camera"></span><span class="ba-slot-lbl">Foto Antes</span>`;
-
-      const depoisHtml = b.fotoDepois
-        ? `<img src="${b.fotoDepois}" alt="Depois" /><span class="ba-slot-lbl">Trocar Foto Depois</span>`
-        : `<span data-ico="camera"></span><span class="ba-slot-lbl">Foto Depois</span>`;
-
-      const hasBothPhotos = Boolean(b.fotoAntes && b.fotoDepois);
-
-      const waPhone = formatWaNumber(b.tutorFone);
-      const msgStatus = b.status === 'Pronto para Retirada'
-        ? `Olá ${b.tutorNome}! O banho do(a) ${b.petNome} acabou e ele(a) já está pronto(a) e cheiroso(a) esperando você aqui no ${shopName}!`
-        : `Olá ${b.tutorNome}! Atualização do ${shopName}: o(a) ${b.petNome} está agora em "${b.status}" (${b.turno}).`;
-
-      const waHref = `https://wa.me/${waPhone}?text=${encodeURIComponent(msgStatus)}`;
-
-      const retornoDias = Number(b.retornoDias ?? 15);
-      let returnBoxHtml = '';
-      if (retornoDias > 0) {
-        const decorridos = daysSinceDate(b.data);
-        const restante = retornoDias - decorridos;
-        const isDue = restante <= 0;
-        const isConfirmed = Boolean(b.retornoConfirmado);
-        const boxStateClass = isConfirmed ? 'confirmed' : (isDue ? 'due' : '');
-        const returnStatusTxt = isConfirmed
-          ? `✅ Retorno confirmado (${retornoDias}d)`
-          : (isDue ? `🔔 Aviso de retorno (${retornoDias}d) vencido / hoje` : `🔔 Retorno em ${restante} dia(s) (${retornoDias}d)`);
-
-        const msgReturn = `Olá ${b.tutorNome}! Já se passaram ${decorridos} dia(s) (ciclo de ${retornoDias} dias) do atendimento do(a) ${b.petNome} no ${shopName}. Vamos agendar o próximo horário?`;
-        const returnWaHref = `https://wa.me/${waPhone}?text=${encodeURIComponent(msgReturn)}`;
-
-        returnBoxHtml = `
-          <div class="return-alert-box ${boxStateClass}">
-            <span>${returnStatusTxt}</span>
-            <div class="mini-ctrl-row">
-              <a href="${returnWaHref}" target="_blank" rel="noopener" class="mini-btn">WhatsApp</a>
-              <button type="button" class="mini-btn ${isConfirmed ? '' : 'ok'}" onclick="toggleCardReturnConfirmed('${b.id}')">
-                ${isConfirmed ? 'Reabrir' : 'Confirmar'}
-              </button>
-              <button type="button" class="mini-btn" onclick="openEditModal('${b.id}')">Editar</button>
-              <button type="button" class="mini-btn warn" onclick="cancelCardReturnReminder('${b.id}')">Cancelar</button>
+        hero.innerHTML = `
+          <div class="card hero-card">
+            <div class="hero-top">
+              <span class="hero-label">Próximo Agendamento</span>
+              <span class="status-badge st-${a.status}">${STATUS_LABEL[a.status]}</span>
             </div>
+            <div class="hero-body">
+              ${thumb}
+              <div class="hero-info">
+                <h3>${pet.nome} — ${a.servico_base}</h3>
+                <div class="hero-meta">
+                  <span>📅 ${fmtDataBR(a.data)} às <strong>${a.horario}</strong></span>
+                  <span>✂️ Porte ${pet.porte} • Pelagem ${pet.pelagem}</span>
+                </div>
+              </div>
+            </div>
+            <div class="hero-footer">
+              <span class="price-tag">${fmtMoeda(a.valor_total)}</span>
+              <button class="btn btn-outline btn-sm" onclick="abrirDetalhe('${a.id}', false)">Ver mais</button>
+            </div>
+          </div>
+        `;
+      } else {
+        hero.innerHTML = `
+          <div class="card" style="text-align:center;">
+            <p class="muted" style="margin-bottom:10px;">Nenhum banho agendado no momento.</p>
+            <button class="btn btn-primary btn-sm" onclick="setTutorTab('agendar')">Agendar agora</button>
           </div>
         `;
       }
 
-      const careHtml = (b.cuidados && b.cuidados.length)
-        ? `<div class="care-badge-list">${b.cuidados.map(c => `<span class="care-badge">⚠️ ${c}</span>`).join('')}</div>`
-        : '';
+      if (concluidos.length === 0) {
+        lista.innerHTML = `<p class="muted">Seus atendimentos concluídos aparecerão aqui.</p>`;
+        return;
+      }
 
-      const stageButtonsHtml = STAGES.map(st => `
-        <button type="button" class="stage-btn ${b.status === st ? 'active' : ''}" onclick="updateBookingStage('${b.id}', '${st}')">
-          ${st}
+      lista.innerHTML = concluidos.map(a => {
+        const pet = getPet(a.pet_id);
+        return `
+          <div class="card" style="padding:12px 14px;">
+            <div class="row-between">
+              <div>
+                <strong style="font-size:0.92rem;">${pet.nome} — ${a.servico_base}</strong>
+                <div class="muted">${fmtDataBR(a.data)} às ${a.horario} • ${fmtMoeda(a.valor_total)}</div>
+              </div>
+              <div style="display:flex; gap:6px;">
+                <button class="btn btn-soft btn-sm" onclick="abrirDetalhe('${a.id}', false)">Fotos</button>
+                <button class="btn btn-outline btn-sm" onclick="repetirAgendamento('${a.pet_id}')">Repetir</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function repetirAgendamento(petId) {
+      state.selectedPetId = petId;
+      setTutorTab('agendar');
+    }
+
+    /* ================= TUTOR: AGENDAR ================= */
+    function renderFormAgendar() {
+      if (!state.selectedPetId && state.data.pets.length > 0) {
+        state.selectedPetId = state.data.pets[0].id;
+      }
+
+      const chips = document.getElementById('petSelectorChips');
+      chips.innerHTML = state.data.pets.map(p => `
+        <button type="button" class="pet-chip ${p.id === state.selectedPetId ? 'selected' : ''}" onclick="selecionarPet('${p.id}')">
+          <span>${p.especie === 'gato' ? '🐱' : '🐶'}</span>
+          <span>${p.nome}</span>
+        </button>
+      `).join('') + `<button type="button" class="pet-chip" onclick="abrirModalNovoPet()">+ Novo</button>`;
+
+      const pet = getPet(state.selectedPetId);
+      document.getElementById('agPorte').value = pet.porte;
+      document.getElementById('agPelagem').value = pet.pelagem;
+      document.getElementById('agObs').value = pet.observacoes || '';
+      if (!document.getElementById('agData').value) {
+        document.getElementById('agData').value = new Date().toISOString().slice(0, 10);
+      }
+
+      const opcDiv = document.getElementById('listaOpcionaisForm');
+      opcDiv.innerHTML = state.data.petshop_config.opcionais.map(o => `
+        <label class="option-row">
+          <div class="option-left">
+            <input type="checkbox" class="chk-opc" data-id="${o.id}" data-nome="${o.nome}" data-valor="${o.valor}" onchange="recalcularTotal()" />
+            <span>${o.nome}</span>
+          </div>
+          <span class="option-price">+${fmtMoeda(o.valor)}</span>
+        </label>
+      `).join('');
+
+      renderGradeHorarios();
+      recalcularTotal();
+    }
+
+    function selecionarPet(id) {
+      state.selectedPetId = id;
+      renderFormAgendar();
+    }
+
+    function recalcularTotal() {
+      const cfg = state.data.petshop_config;
+      const porte = document.getElementById('agPorte').value;
+      const pelagem = document.getElementById('agPelagem').value;
+      let total = cfg.precos_base[porte] || 65;
+      if (pelagem === 'longa') total += cfg.acrescimo_pelagem_longa;
+      document.querySelectorAll('.chk-opc:checked').forEach(c => {
+        total += Number(c.dataset.valor);
+      });
+      document.getElementById('agTotal').textContent = fmtMoeda(total);
+      return total;
+    }
+
+    function confirmarAgendamento() {
+      if (!state.selectedHorario) {
+        return alert('Escolha um horário disponível na grade antes de confirmar.');
+      }
+
+      const pet = getPet(state.selectedPetId);
+      const tutor = getTutor(pet.tutor_id);
+      const porte = document.getElementById('agPorte').value;
+      const pelagem = document.getElementById('agPelagem').value;
+      const data = document.getElementById('agData').value;
+      const horario = state.selectedHorario;
+      const obs = document.getElementById('agObs').value.trim();
+
+      const opcionais = [];
+      document.querySelectorAll('.chk-opc:checked').forEach(c => {
+        opcionais.push({ id: c.dataset.id, nome: c.dataset.nome, valor: Number(c.dataset.valor) });
+      });
+
+      const valor_total = recalcularTotal();
+      pet.porte = porte;
+      pet.pelagem = pelagem;
+      pet.observacoes = obs;
+
+      const novo = {
+        id: 'agd_' + Date.now(),
+        tutor_id: tutor.id,
+        pet_id: pet.id,
+        data,
+        horario,
+        servico_base: 'Banho Completo',
+        opcionais_selecionados: opcionais,
+        valor_total,
+        status: 'pendente',
+        foto_antes_url: '',
+        foto_depois_url: '',
+        obs
+      };
+
+      state.data.agendamentos.push(novo);
+      state.selectedHorario = '';
+      saveData();
+
+      const opcTexto = opcionais.length ? opcionais.map(o => o.nome).join(', ') : 'Nenhum';
+      const msg = `Olá! Acabei de agendar no *${state.data.petshop_config.nome}*:\n• Pet: ${pet.nome} (Porte ${porte}, pelagem ${pelagem})\n• Data: ${fmtDataBR(data)} às *${horario}*\n• Opcionais: ${opcTexto}\n• Total estimado: ${fmtMoeda(valor_total)}\n• Tutor: ${tutor.nome}`;
+      window.open(`https://wa.me/${state.data.petshop_config.whatsapp}?text=${encodeURIComponent(msg)}`, '_blank');
+
+      setTutorTab('historico');
+    }
+
+    /* ================= TUTOR: MEUS PETS ================= */
+    function renderPetsTutor() {
+      const tutor = state.data.tutores[0];
+      document.getElementById('perfilTutorNome').value = tutor.nome;
+      document.getElementById('perfilTutorWpp').value = tutor.whatsapp;
+
+      const list = document.getElementById('listaPetsTutor');
+      list.innerHTML = state.data.pets.map(p => `
+        <div class="card" style="padding:12px 14px;">
+          <div class="row-between">
+            <div style="display:flex; gap:10px; align-items:center;">
+              <div class="pet-thumb" style="width:48px; height:48px; font-size:1.25rem;">${p.especie === 'gato' ? '🐱' : '🐶'}</div>
+              <div>
+                <strong>${p.nome}</strong>
+                <div class="muted">Porte ${p.porte} • Pelagem ${p.pelagem}</div>
+              </div>
+            </div>
+            <button class="btn btn-outline btn-sm" onclick="repetirAgendamento('${p.id}')">Agendar</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function salvarPerfilTutor() {
+      const tutor = state.data.tutores[0];
+      tutor.nome = document.getElementById('perfilTutorNome').value.trim() || tutor.nome;
+      tutor.whatsapp = document.getElementById('perfilTutorWpp').value.replace(/\D/g, '') || tutor.whatsapp;
+      saveData();
+      alert('Perfil atualizado!');
+    }
+
+    function abrirModalNovoPet() {
+      document.getElementById('modalNovoPet').classList.add('open');
+    }
+
+    function salvarNovoPet() {
+      const nome = document.getElementById('npNome').value.trim();
+      if (!nome) return alert('Informe o nome do pet.');
+      const novo = {
+        id: 'pet_' + Date.now(),
+        tutor_id: state.data.tutores[0].id,
+        nome,
+        especie: document.getElementById('npEspecie').value,
+        porte: document.getElementById('npPorte').value,
+        pelagem: document.getElementById('npPelagem').value,
+        foto_url: '',
+        observacoes: document.getElementById('npObs').value.trim()
+      };
+      state.data.pets.push(novo);
+      state.selectedPetId = novo.id;
+      saveData();
+      fecharModal('modalNovoPet');
+      document.getElementById('npNome').value = '';
+      document.getElementById('npObs').value = '';
+      renderAll();
+    }
+
+    /* ================= PET SHOP: AGENDA ================= */
+    function renderShopAgenda() {
+      const ags = state.data.agendamentos;
+      const emBanho = ags.filter(a => a.status === 'em_atendimento').length;
+      const prontos = ags.filter(a => a.status === 'pronto').length;
+      const ativos = ags.filter(a => a.status !== 'concluido').length;
+
+      document.getElementById('shopStats').innerHTML = `
+        <div class="stat-box"><div class="stat-num">${ativos}</div><div class="stat-lbl">Ativos</div></div>
+        <div class="stat-box"><div class="stat-num">${emBanho}</div><div class="stat-lbl">Em Banho</div></div>
+        <div class="stat-box"><div class="stat-num">${prontos}</div><div class="stat-lbl">Prontos</div></div>
+      `;
+
+      const filters = ['todos', 'pendente', 'confirmado', 'em_atendimento', 'pronto', 'concluido'];
+      document.getElementById('shopFilters').innerHTML = filters.map(f => `
+        <button class="filter-pill ${state.shopFilter === f ? 'active' : ''}" onclick="setShopFilter('${f}')">
+          ${f === 'todos' ? 'Todos' : STATUS_LABEL[f]}
         </button>
       `).join('');
 
-      return `
-        <div class="pet-card ${getCardBorderClass(b.status)}">
-          <div class="pet-card-top">
-            <div class="pet-card-identity">
-              <div class="pet-card-thumb">${avatarHtml}</div>
-              <div style="min-width:0;">
-                <div class="pet-card-name">${b.petNome} <span style="font-size:12px; font-weight:700; color:var(--muted);">• ${b.porte} • Pelo ${b.pelo}</span></div>
-                <div class="pet-card-sub">Tutor: ${b.tutorNome} • ${b.turno} • <strong>${formatBRL(b.total)}</strong></div>
-              </div>
-            </div>
-            <span class="status-pill ${getStatusPillClass(b.status)}">${b.status}</span>
-          </div>
+      const filtrados = ags
+        .filter(a => state.shopFilter === 'todos' ? true : a.status === state.shopFilter)
+        .sort((a, b) => (a.data + a.horario).localeCompare(b.data + b.horario));
 
-          <div class="pet-services-box">
-            <strong>Serviços:</strong> ${srvNames.join(', ') || 'Banho Completo'}
-            ${b.avisoNota ? `<div style="margin-top:4px; color:var(--teal-dark);"><strong>Nota/Aviso:</strong> ${b.avisoNota}</div>` : ''}
-          </div>
-
-          ${returnBoxHtml}
-          ${careHtml}
-
-          <div class="stage-grid">${stageButtonsHtml}</div>
-
-          <div class="ba-grid">
-            <div class="ba-slot" onclick="triggerBaUpload('${b.id}', 'fotoAntes')">
-              ${antesHtml}
-            </div>
-            <div class="ba-slot" onclick="triggerBaUpload('${b.id}', 'fotoDepois')">
-              ${depoisHtml}
-            </div>
-          </div>
-          <input type="file" id="in-antes-${b.id}" accept="image/*" capture="environment" style="display:none;" onchange="handleBaPhoto('${b.id}', 'fotoAntes', this)" />
-          <input type="file" id="in-depois-${b.id}" accept="image/*" capture="environment" style="display:none;" onchange="handleBaPhoto('${b.id}', 'fotoDepois', this)" />
-
-          <div class="card-actions-row">
-            <a href="${waHref}" target="_blank" rel="noopener" class="btn-sm-act btn-wa-card" style="text-decoration:none;">
-              <span data-ico="whatsapp"></span>
-              <span>Avisar Tutor no WhatsApp</span>
-            </a>
-            ${hasBothPhotos ? `
-              <button type="button" class="btn-sm-act btn-ba-card" onclick="openBeforeAfterModal('${b.id}')">
-                <span data-ico="images"></span>
-                <span>Ver Card Antes e Depois</span>
-              </button>
-            ` : ''}
-            <button type="button" class="btn-sm-act btn-edit-card" onclick="openEditModal('${b.id}')" title="Editar">
-              <span data-ico="edit"></span>
-              <span>Editar</span>
-            </button>
-            <button type="button" class="btn-sm-act btn-del-card" onclick="deleteBooking('${b.id}')" title="Excluir">
-              <span data-ico="trash"></span>
-            </button>
-          </div>
-        </div>
-      `;
-    }).join('');
-
-    hydrateIcons();
-  }
-
-  function updateBookingStage(id, newStage) {
-    const item = bookings.find(b => b.id === id);
-    if (!item) return;
-    item.status = newStage;
-    saveBookings();
-    renderShopPanel();
-    showToast(`${item.petNome}: ${newStage}`);
-  }
-
-  function deleteBooking(id) {
-    if (!confirm('Deseja remover este atendimento do painel?')) return;
-    bookings = bookings.filter(b => b.id !== id);
-    saveBookings();
-    renderShopPanel();
-    showToast('Atendimento removido.');
-  }
-
-  function triggerBaUpload(id, field) {
-    const inputId = field === 'fotoAntes' ? `in-antes-${id}` : `in-depois-${id}`;
-    const el = document.getElementById(inputId);
-    if (el) el.click();
-  }
-
-  function handleBaPhoto(id, field, input) {
-    const file = input.files && input.files[0];
-    if (!file) return;
-    compressImageFile(file, 640, 0.78, dataUrl => {
-      const item = bookings.find(b => b.id === id);
-      if (!item) return;
-      item[field] = dataUrl;
-      saveBookings();
-      renderShopPanel();
-      showToast(field === 'fotoAntes' ? 'Foto Antes salva!' : 'Foto Depois salva!');
-    });
-  }
-
-  function openBeforeAfterModal(id) {
-    const b = bookings.find(item => item.id === id);
-    if (!b || !b.fotoAntes || !b.fotoDepois) return;
-
-    activeBaBookingId = id;
-    const shopName = settings.shopName || NOME_LOJA_PADRAO;
-    const dateBr = (b.data || new Date().toISOString().split('T')[0]).split('-').reverse().join('/');
-
-    const canvas = document.createElement('canvas');
-    canvas.width = 1080;
-    canvas.height = 1080;
-    const ctx = canvas.getContext('2d');
-
-    ctx.fillStyle = '#f4f9f8';
-    ctx.fillRect(0, 0, 1080, 1080);
-
-    ctx.fillStyle = '#0f766e';
-    ctx.fillRect(0, 0, 1080, 175);
-
-    ctx.fillStyle = '#ffffff';
-    ctx.font = 'bold 42px sans-serif';
-    ctx.fillText(shopName, 48, 74);
-
-    ctx.fillStyle = '#ccfbf1';
-    ctx.font = '600 26px sans-serif';
-    ctx.fillText(`Antes & Depois • ${b.petNome} (${b.porte})`, 48, 128);
-
-    ctx.fillStyle = '#ffedd5';
-    ctx.font = 'bold 24px sans-serif';
-    ctx.textAlign = 'right';
-    ctx.fillText(dateBr, 1032, 102);
-    ctx.textAlign = 'left';
-
-    const imgAntes = new Image();
-    const imgDepois = new Image();
-    let loaded = 0;
-
-    function drawComparison() {
-      loaded++;
-      if (loaded < 2) return;
-
-      const pad = 42;
-      const gap = 24;
-      const boxW = (1080 - pad * 2 - gap) / 2;
-      const boxH = 740;
-      const topY = 210;
-
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(pad, topY, boxW, boxH);
-      drawCroppedImage(ctx, imgAntes, pad + 10, topY + 10, boxW - 20, boxH - 20);
-
-      ctx.fillStyle = '#132a2e';
-      ctx.fillRect(pad + 24, topY + 24, 150, 48);
-      ctx.fillStyle = '#ffffff';
-      ctx.font = 'bold 22px sans-serif';
-      ctx.fillText('ANTES', pad + 62, topY + 56);
-
-      const rightX = pad + boxW + gap;
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(rightX, topY, boxW, boxH);
-      drawCroppedImage(ctx, imgDepois, rightX + 10, topY + 10, boxW - 20, boxH - 20);
-
-      ctx.fillStyle = '#ea580c';
-      ctx.fillRect(rightX + 24, topY + 24, 165, 48);
-      ctx.fillStyle = '#ffffff';
-      ctx.font = 'bold 22px sans-serif';
-      ctx.fillText('DEPOIS', rightX + 64, topY + 56);
-
-      ctx.fillStyle = '#115e59';
-      ctx.fillRect(0, 980, 1080, 100);
-      ctx.fillStyle = '#ffffff';
-      ctx.font = 'bold 26px sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText(`${shopName} • Cuidado & Carinho em Cada Detalhe`, 540, 1040);
-
-      activeBaDataUrl = canvas.toDataURL('image/png');
-      document.getElementById('ba-canvas-preview').src = activeBaDataUrl;
-      openModal('modal-ba');
-    }
-
-    imgAntes.onload = drawComparison;
-    imgDepois.onload = drawComparison;
-    imgAntes.src = b.fotoAntes;
-    imgDepois.src = b.fotoDepois;
-  }
-
-  function drawCroppedImage(ctx, img, x, y, w, h) {
-    const imgRatio = img.width / img.height;
-    const boxRatio = w / h;
-    let sx = 0, sy = 0, sw = img.width, sh = img.height;
-
-    if (imgRatio > boxRatio) {
-      sw = Math.round(img.height * boxRatio);
-      sx = Math.round((img.width - sw) / 2);
-    } else {
-      sh = Math.round(img.width / boxRatio);
-      sy = Math.round((img.height - sh) / 2);
-    }
-    ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
-  }
-
-  function dataUrlToBlob(dataUrl) {
-    const arr = dataUrl.split(',');
-    const mime = arr[0].match(/:(.*?);/)[1];
-    const bstr = atob(arr[1]);
-    let n = bstr.length;
-    const u8arr = new Uint8Array(n);
-    while (n--) u8arr[n] = bstr.charCodeAt(n);
-    return new Blob([u8arr], { type: mime });
-  }
-
-  async function shareOrDownloadBeforeAfter() {
-    if (!activeBaDataUrl) return;
-    const b = bookings.find(item => item.id === activeBaBookingId);
-    const petSlug = (b ? b.petNome : 'pet').toLowerCase().replace(/[^a-z0-9]/g, '-');
-    const fileName = `antes-e-depois-${petSlug}.png`;
-    const blob = dataUrlToBlob(activeBaDataUrl);
-    const file = new File([blob], fileName, { type: 'image/png' });
-
-    if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
-      try {
-        await navigator.share({
-          title: `Antes e Depois - ${b ? b.petNome : 'Pet'}`,
-          text: `Confira o Antes e Depois do(a) ${b ? b.petNome : 'pet'} no ${settings.shopName || NOME_LOJA_PADRAO}!`,
-          files: [file]
-        });
-        showToast('Compartilhamento aberto!');
+      const div = document.getElementById('listaShopAgenda');
+      if (filtrados.length === 0) {
+        div.innerHTML = `<div class="card"><p class="muted" style="text-align:center;">Nenhum atendimento neste filtro.</p></div>`;
         return;
-      } catch (err) {
-        if (err && err.name === 'AbortError') return;
       }
-    }
 
-    const blobUrl = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = blobUrl;
-    link.download = fileName;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    setTimeout(() => URL.revokeObjectURL(blobUrl), 4000);
-    showToast('Download PNG iniciado!');
-  }
-
-  function openEditModal(id) {
-    const b = bookings.find(item => item.id === id);
-    if (!b) return;
-
-    document.getElementById('e-id').value = b.id;
-    document.getElementById('e-tutor').value = b.tutorNome;
-    document.getElementById('e-fone').value = b.tutorFone;
-    document.getElementById('e-pet').value = b.petNome;
-    document.getElementById('e-especie').value = b.especie || 'Cão';
-    document.getElementById('e-porte').value = b.porte || 'Pequeno';
-    document.getElementById('e-pelo').value = b.pelo || 'Curto';
-    document.getElementById('e-data').value = b.data || new Date().toISOString().split('T')[0];
-    document.getElementById('e-turno').value = b.turno || 'Manhã';
-    document.getElementById('e-retorno-dias').value = b.retornoDias ?? 15;
-    document.getElementById('e-aviso-nota').value = b.avisoNota || '';
-
-    const srvBox = document.getElementById('e-services-list');
-    srvBox.innerHTML = PRECOS_CONFIG.servicos.map(s => {
-      const checked = (b.servicosIds || []).includes(s.id) ? 'checked' : '';
-      return `
-        <label class="service-item ${checked ? 'selected' : ''}" id="e-srv-lbl-${s.id}">
-          <div class="service-left">
-            <input type="checkbox" class="e-srv-chk" value="${s.id}" ${checked} onchange="onEditServiceToggle('${s.id}', this.checked)" />
-            <span class="service-name">${s.nome}</span>
+      div.innerHTML = filtrados.map(a => {
+        const pet = getPet(a.pet_id);
+        const tutor = getTutor(a.tutor_id);
+        const nextInfo = STATUS_NEXT[a.status];
+        return `
+          <div class="card">
+            <div class="row-between" style="margin-bottom:8px;">
+              <strong style="font-size:0.98rem;">${pet.especie === 'gato' ? '🐱' : '🐶'} ${pet.nome} <span class="muted" style="font-weight:600;">• ${tutor.nome}</span></strong>
+              <span class="status-badge st-${a.status}">${STATUS_LABEL[a.status]}</span>
+            </div>
+            <div class="muted" style="margin-bottom:10px;">
+              ${fmtDataBR(a.data)} às <strong>${a.horario}</strong> • Porte ${pet.porte} (${pet.pelagem}) • <strong>${fmtMoeda(a.valor_total)}</strong>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              ${nextInfo ? `<button class="btn btn-primary btn-sm" onclick="avancarStatus('${a.id}')">${nextInfo.label}</button>` : ''}
+              <button class="btn btn-outline btn-sm" onclick="abrirDetalhe('${a.id}', true)">Antes/Depois</button>
+              <button class="btn btn-soft btn-sm" onclick="avisarWpp('${a.id}')">WhatsApp</button>
+            </div>
           </div>
-          <span class="service-price" id="e-srv-price-${s.id}">R$ 0,00</span>
-        </label>
-      `;
-    }).join('');
-
-    const careBox = document.getElementById('e-care-group');
-    careBox.innerHTML = PRECOS_CONFIG.cuidados.map(tag => {
-      const isAct = (b.cuidados || []).includes(tag) ? 'active' : '';
-      return `<button type="button" class="care-chip ${isAct}" data-care="${tag}" onclick="this.classList.toggle('active')">${tag}</button>`;
-    }).join('');
-
-    recalcEditModal();
-    openModal('modal-edit');
-  }
-
-  function onEditServiceToggle(id, checked) {
-    const lbl = document.getElementById('e-srv-lbl-' + id);
-    if (lbl) lbl.classList.toggle('selected', checked);
-    recalcEditModal();
-  }
-
-  function recalcEditModal() {
-    const porte = document.getElementById('e-porte').value;
-    const pelo = document.getElementById('e-pelo').value;
-    const selectedIds = Array.from(document.querySelectorAll('.e-srv-chk:checked')).map(c => c.value);
-
-    PRECOS_CONFIG.servicos.forEach(s => {
-      const el = document.getElementById('e-srv-price-' + s.id);
-      if (!el) return;
-      el.textContent = s.precoPorPorte ? formatBRL(s.precoPorPorte[porte] || 0) : `+ ${formatBRL(s.precoFixo || 0)}`;
-    });
-
-    const calc = computeOrderTotal(porte, pelo, selectedIds);
-    document.getElementById('e-total-display').textContent = formatBRL(calc.total);
-  }
-
-  function saveEditedBooking() {
-    const id = document.getElementById('e-id').value;
-    const idx = bookings.findIndex(b => b.id === id);
-    if (idx < 0) return;
-
-    const porte = document.getElementById('e-porte').value;
-    const pelo = document.getElementById('e-pelo').value;
-    const selectedIds = Array.from(document.querySelectorAll('.e-srv-chk:checked')).map(c => c.value);
-    const cuidados = Array.from(document.querySelectorAll('#e-care-group .care-chip.active')).map(c => c.dataset.care);
-    const calc = computeOrderTotal(porte, pelo, selectedIds);
-    const rawDias = parseInt(document.getElementById('e-retorno-dias').value, 10);
-    const retornoDias = isNaN(rawDias) ? 15 : Math.max(0, rawDias);
-    const avisoNota = document.getElementById('e-aviso-nota').value.trim();
-
-    bookings[idx] = {
-      ...bookings[idx],
-      tutorNome: document.getElementById('e-tutor').value.trim() || bookings[idx].tutorNome,
-      tutorFone: document.getElementById('e-fone').value.trim() || bookings[idx].tutorFone,
-      petNome: document.getElementById('e-pet').value.trim() || bookings[idx].petNome,
-      especie: document.getElementById('e-especie').value,
-      porte,
-      pelo,
-      data: document.getElementById('e-data').value || bookings[idx].data,
-      turno: document.getElementById('e-turno').value,
-      servicosIds: selectedIds,
-      cuidados,
-      retornoDias,
-      avisoNota,
-      total: calc.total
-    };
-
-    saveBookings();
-    closeModal('modal-edit');
-    renderShopPanel();
-    showToast('Cliente, pet e aviso atualizados!');
-  }
-
-  // =========================================================================
-  // LEMBRETES DE RETORNO: CONFIRMAR, EDITAR, CANCELAR E APAGAR
-  // =========================================================================
-  function toggleReminderConfirmed(id) {
-    const r = reminders.find(item => item.id === id);
-    if (!r) return;
-    r.confirmado = !r.confirmado;
-    saveReminders();
-    renderReminders();
-    showToast(r.confirmado ? 'Lembrete confirmado!' : 'Lembrete reaberto.');
-  }
-
-  function deleteReminderItem(id) {
-    if (!confirm('Apagar este lembrete de retorno?')) return;
-    reminders = reminders.filter(item => item.id !== id);
-    saveReminders();
-    renderReminders();
-    showToast('Lembrete apagado.');
-  }
-
-  function openReminderModal(id) {
-    if (id) {
-      const r = reminders.find(item => item.id === id);
-      if (!r) return;
-      document.getElementById('rem-modal-title').textContent = 'Editar Lembrete de Retorno';
-      document.getElementById('r-id').value = r.id;
-      document.getElementById('r-pet').value = r.petNome;
-      document.getElementById('r-tutor').value = r.tutorNome;
-      document.getElementById('r-fone').value = r.tutorFone;
-      document.getElementById('r-dias').value = r.diasRetorno || 15;
-      document.getElementById('r-servico').value = r.ultimoServico || '';
-    } else {
-      document.getElementById('rem-modal-title').textContent = 'Novo Lembrete de Retorno';
-      document.getElementById('r-id').value = '';
-      document.getElementById('r-pet').value = '';
-      document.getElementById('r-tutor').value = '';
-      document.getElementById('r-fone').value = '';
-      document.getElementById('r-dias').value = 15;
-      document.getElementById('r-servico').value = 'Banho Completo';
-    }
-    openModal('modal-reminder');
-  }
-
-  function saveReminderModal() {
-    const id = document.getElementById('r-id').value;
-    const petNome = document.getElementById('r-pet').value.trim();
-    const tutorNome = document.getElementById('r-tutor').value.trim();
-    const tutorFone = document.getElementById('r-fone').value.trim();
-    const diasRetorno = Math.max(1, parseInt(document.getElementById('r-dias').value, 10) || 15);
-    const ultimoServico = document.getElementById('r-servico').value.trim() || 'Banho Completo';
-
-    if (!petNome || !tutorNome || !tutorFone) {
-      showToast('Preencha pet, tutor e WhatsApp.');
-      return;
+        `;
+      }).join('');
     }
 
-    if (id) {
-      const idx = reminders.findIndex(item => item.id === id);
-      if (idx >= 0) {
-        reminders[idx] = { ...reminders[idx], petNome, tutorNome, tutorFone, diasRetorno, ultimoServico };
+    function setShopFilter(f) {
+      state.shopFilter = f;
+      renderShopAgenda();
+    }
+
+    function avancarStatus(id) {
+      const a = state.data.agendamentos.find(x => x.id === id);
+      if (!a || !STATUS_NEXT[a.status]) return;
+      a.status = STATUS_NEXT[a.status].next;
+      saveData();
+      renderShopAgenda();
+    }
+
+    function avisarWpp(id) {
+      const a = state.data.agendamentos.find(x => x.id === id);
+      const pet = getPet(a.pet_id);
+      const tutor = getTutor(a.tutor_id);
+      let msg = `Olá, ${tutor.nome}! Atualização do banho de *${pet.nome}* (${a.horario}): status atual *${STATUS_LABEL[a.status]}*.`;
+      if (a.status === 'pronto') {
+        msg = `Oi, ${tutor.nome}! ✨ *${pet.nome}* já está pronto(a), cheiroso(a) e esperando você para retirada!`;
       }
-      showToast('Lembrete atualizado!');
-    } else {
-      reminders.unshift({
-        id: 'rem-' + Date.now(),
-        petNome,
-        tutorNome,
-        tutorFone,
-        diasRetorno,
-        ultimoServico,
-        confirmado: false
-      });
-      showToast('Lembrete adicionado!');
+      window.open(`https://wa.me/${tutor.whatsapp}?text=${encodeURIComponent(msg)}`, '_blank');
     }
 
-    saveReminders();
-    closeModal('modal-reminder');
-    renderReminders();
-  }
+    /* ================= PET SHOP: RETORNOS 15 DIAS ================= */
+    function renderRetornos() {
+      const div = document.getElementById('listaRetornos');
+      const concluidos = state.data.agendamentos.filter(a => a.status === 'concluido');
+      if (concluidos.length === 0) {
+        div.innerHTML = `<div class="card"><p class="muted">Nenhum retorno pendente no momento.</p></div>`;
+        return;
+      }
 
-  function renderReminders() {
-    const box = document.getElementById('reminders-list');
-    if (reminders.length === 0) {
-      box.innerHTML = `<div style="text-align:center; color:var(--muted); font-size:13px; padding:10px;">Nenhum lembrete ativo. Toque em "+ Novo Lembrete" para adicionar.</div>`;
-      hydrateIcons();
-      return;
-    }
-    box.innerHTML = reminders.map(r => {
-      const waPhone = formatWaNumber(r.tutorFone);
-      const dias = r.diasRetorno || 15;
-      const msg = `Olá ${r.tutorNome}! Já faz ${dias} dias desde o último banho do(a) ${r.petNome}. Vamos agendar o próximo horário para esta semana?`;
-      const href = `https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}`;
-      const isConf = Boolean(r.confirmado);
-
-      return `
-        <div class="reminder-item ${isConf ? 'is-confirmed' : ''}">
-          <div class="reminder-info">
-            <strong>${isConf ? '✅ ' : ''}${r.petNome} • Tutor: ${r.tutorNome}</strong>
-            <span>${isConf ? 'Confirmado / Avisado' : `Último atendimento há ${dias} dias`} (${r.ultimoServico})</span>
+      const hoje = new Date();
+      div.innerHTML = concluidos.map(a => {
+        const pet = getPet(a.pet_id);
+        const tutor = getTutor(a.tutor_id);
+        const diff = Math.max(0, Math.floor((hoje - new Date(a.data + 'T12:00:00')) / 86400000));
+        const msg = `Oi, ${tutor.nome}! Faz ${diff} dias do último banho do(a) *${pet.nome}* 🐾 Quer já garantir o horário desta semana?`;
+        return `
+          <div class="card" style="padding:12px 14px;">
+            <div class="row-between">
+              <div>
+                <strong>${pet.nome}</strong> <span class="muted">(${tutor.nome})</span>
+                <div class="muted">Último banho: ${fmtDataBR(a.data)} • há <strong>${diff} dias</strong></div>
+              </div>
+              <a class="btn btn-orange btn-sm" style="text-decoration:none;" target="_blank" href="https://wa.me/${tutor.whatsapp}?text=${encodeURIComponent(msg)}">Chamar</a>
+            </div>
           </div>
-          <div class="rem-actions">
-            <a href="${href}" target="_blank" rel="noopener" class="mini-btn ok" style="background:var(--green); border-color:var(--green);">
-              <span data-ico="whatsapp"></span>
-              <span>WhatsApp</span>
-            </a>
-            <button type="button" class="mini-btn ${isConf ? '' : 'ok'}" onclick="toggleReminderConfirmed('${r.id}')">
-              ${isConf ? 'Reabrir' : 'Confirmar'}
+        `;
+      }).join('');
+    }
+
+    function renderAjustesShop() {
+      const cfg = state.data.petshop_config;
+      document.getElementById('cfgNome').value = cfg.nome;
+      document.getElementById('cfgWpp').value = cfg.whatsapp;
+      document.getElementById('cfgIntervalo').value = cfg.intervalo_minutos || 60;
+      document.getElementById('cfgCapacidade').value = cfg.capacidade_por_horario || 1;
+      document.getElementById('cfgInfoLicenca').textContent = state.licenseKey
+        ? `${state.licenseKey}${state.licenseClient ? ' • ' + state.licenseClient : ''}`
+        : '—';
+      document.getElementById('cfgValidadeLicenca').textContent = state.licenseExp
+        ? `Validade: ${fmtDataBR(state.licenseExp)}`
+        : 'Sem data de vencimento';
+    }
+
+    function salvarConfigShop() {
+      const cfg = state.data.petshop_config;
+      cfg.nome = document.getElementById('cfgNome').value.trim() || cfg.nome;
+      cfg.whatsapp = document.getElementById('cfgWpp').value.replace(/\D/g, '') || cfg.whatsapp;
+      cfg.intervalo_minutos = Number(document.getElementById('cfgIntervalo').value) || 60;
+      cfg.capacidade_por_horario = Math.max(1, Number(document.getElementById('cfgCapacidade').value) || 1);
+      saveData();
+      alert('Ajustes e grade de horários salvos!');
+    }
+
+    /* ================= MODAL DETALHE & ANTES/DEPOIS ================= */
+    function abrirDetalhe(id, isShop) {
+      const a = state.data.agendamentos.find(x => x.id === id);
+      const pet = getPet(a.pet_id);
+      const tutor = getTutor(a.tutor_id);
+      document.getElementById('modalTitulo').textContent = `${pet.nome} — ${fmtDataBR(a.data)} às ${a.horario}`;
+
+      const opcHtml = a.opcionais_selecionados?.length
+        ? a.opcionais_selecionados.map(o => o.nome).join(', ')
+        : 'Nenhum opcional';
+
+      document.getElementById('modalCorpo').innerHTML = `
+        <div class="row-between" style="margin-bottom:8px;">
+          <span class="status-badge st-${a.status}">${STATUS_LABEL[a.status]}</span>
+          <strong class="price-tag">${fmtMoeda(a.valor_total)}</strong>
+        </div>
+        <p class="muted"><strong>Tutor:</strong> ${tutor.nome} • <strong>Serviço:</strong> ${a.servico_base}</p>
+        <p class="muted"><strong>Opcionais:</strong> ${opcHtml}</p>
+        ${a.obs ? `<p class="muted mt-8"><strong>Obs:</strong> ${a.obs}</p>` : ''}
+
+        <div class="mt-12">
+          <strong style="font-size:0.88rem;">Comparativo Antes & Depois</strong>
+          <div class="ba-grid">
+            <label class="ba-slot">
+              ${a.foto_antes_url ? `<img src="${a.foto_antes_url}" alt="Antes">` : '<span>+ Foto Antes</span>'}
+              <span class="ba-tag">ANTES</span>
+              ${isShop ? `<input type="file" accept="image/*" class="hidden" onchange="uploadFotoBA(event, '${a.id}', 'antes')" />` : ''}
+            </label>
+            <label class="ba-slot">
+              ${a.foto_depois_url ? `<img src="${a.foto_depois_url}" alt="Depois">` : '<span>+ Foto Depois</span>'}
+              <span class="ba-tag">DEPOIS</span>
+              ${isShop ? `<input type="file" accept="image/*" class="hidden" onchange="uploadFotoBA(event, '${a.id}', 'depois')" />` : ''}
+            </label>
+          </div>
+          ${(a.foto_antes_url && a.foto_depois_url) ? `
+            <button class="btn btn-primary btn-block mt-8" onclick="gerarCardComparativo('${a.id}')">
+              Baixar / Compartilhar Card
             </button>
-            <button type="button" class="mini-btn" onclick="openReminderModal('${r.id}')">Editar</button>
-            <button type="button" class="mini-btn warn" onclick="deleteReminderItem('${r.id}')">Cancelar / Apagar</button>
-          </div>
+          ` : `<p class="muted" style="text-align:center;">${isShop ? 'Suba as duas fotos para gerar o card comparativo.' : 'As fotos serão adicionadas pelo pet shop após o banho.'}</p>`}
         </div>
       `;
-    }).join('');
-    hydrateIcons();
-  }
 
-  function openSettingsModal() {
-    document.getElementById('cfg-shop-name').value = settings.shopName || NOME_LOJA_PADRAO;
-    document.getElementById('cfg-shop-wa').value = settings.shopWa || WHATSAPP_LOJA_PADRAO;
-    renderSettingsLogoPreview();
-    openModal('modal-settings');
-  }
-
-  function renderSettingsLogoPreview() {
-    const box = document.getElementById('cfg-logo-preview');
-    if (settings.shopLogo) {
-      box.innerHTML = `<img src="${settings.shopLogo}" alt="Logo" />`;
-    } else {
-      box.innerHTML = SVG_ICONS.paw;
+      document.getElementById('modalDetalhe').classList.add('open');
     }
-  }
 
-  function handleShopLogoUpload(input) {
-    const file = input.files && input.files[0];
-    if (!file) return;
-    compressImageFile(file, 240, 0.85, dataUrl => {
-      settings.shopLogo = dataUrl;
-      renderSettingsLogoPreview();
-    });
-  }
+    function uploadFotoBA(ev, agId, tipo) {
+      const file = ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const a = state.data.agendamentos.find(x => x.id === agId);
+        if (tipo === 'antes') a.foto_antes_url = e.target.result;
+        if (tipo === 'depois') a.foto_depois_url = e.target.result;
+        saveData();
+        abrirDetalhe(agId, true);
+      };
+      reader.readAsDataURL(file);
+    }
 
-  function clearShopLogo() {
-    settings.shopLogo = '';
-    renderSettingsLogoPreview();
-  }
+    function gerarCardComparativo(agId) {
+      const a = state.data.agendamentos.find(x => x.id === agId);
+      const pet = getPet(a.pet_id);
+      const canvas = document.getElementById('canvasCard');
+      const ctx = canvas.getContext('2d');
 
-  function saveSettingsModal() {
-    settings.shopName = document.getElementById('cfg-shop-name').value.trim() || NOME_LOJA_PADRAO;
-    settings.shopWa = (document.getElementById('cfg-shop-wa').value || '').replace(/\D/g, '') || WHATSAPP_LOJA_PADRAO;
-    saveSettings();
-    renderHeaderBrand();
-    renderShopPanel();
-    closeModal('modal-settings');
-    showToast('Configurações salvas!');
-  }
+      const imgA = new Image();
+      const imgD = new Image();
+      imgA.onload = () => {
+        imgD.onload = () => {
+          ctx.fillStyle = '#0f766e';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-  function resetDemoData() {
-    if (!confirm('Restaurar dados iniciais de demonstração (Thor, Mel, Bob e lembretes)?')) return;
-    bookings = getDefaultBookings();
-    reminders = getDefaultReminders();
-    settings = getDefaultSettings();
-    tutorPhotoBase64 = '';
-    saveBookings();
-    saveSettings();
-    saveReminders();
-    renderHeaderBrand();
-    renderTutorPetAvatar();
-    renderShopPanel();
-    renderReminders();
-    showToast('Dados de demonstração restaurados!');
-  }
+          ctx.fillStyle = '#ffffff';
+          ctx.font = 'bold 40px sans-serif';
+          ctx.fillText(`${state.data.petshop_config.nome}`, 40, 62);
+          ctx.font = '26px sans-serif';
+          ctx.fillStyle = '#ccfbf1';
+          ctx.fillText(`Antes & Depois — ${pet.nome} (${fmtDataBR(a.data)})`, 40, 102);
 
-  document.getElementById('t-data').value = new Date().toISOString().split('T')[0];
-  hydrateIcons();
-  renderHeaderBrand();
-  renderTutorFormControls();
-  renderShopPanel();
-  renderReminders();
-</script>
+          ctx.drawImage(imgA, 40, 130, 480, 520);
+          ctx.drawImage(imgD, 560, 130, 480, 520);
+
+          ctx.fillStyle = 'rgba(15,23,42,0.75)';
+          ctx.fillRect(40, 600, 150, 50);
+          ctx.fillRect(560, 600, 160, 50);
+          ctx.fillStyle = '#fff';
+          ctx.font = 'bold 24px sans-serif';
+          ctx.fillText('ANTES', 72, 634);
+          ctx.fillText('DEPOIS', 592, 634);
+
+          canvas.toBlob(async blob => {
+            if (!blob) return;
+            const file = new File([blob], `petagenda-${pet.nome}.png`, { type: 'image/png' });
+            if (navigator.canShare && navigator.canShare({ files: [file] })) {
+              try {
+                await navigator.share({ files: [file], title: `Antes & Depois de ${pet.nome}` });
+                return;
+              } catch (e) {}
+            }
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `petagenda-${pet.nome}.png`;
+            link.click();
+            URL.revokeObjectURL(url);
+          }, 'image/png');
+        };
+        imgD.src = a.foto_depois_url;
+      };
+      imgA.src = a.foto_antes_url;
+    }
+
+    function fecharModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    /* ================= INIT ================= */
+    function renderAll() {
+      const isTutor = state.mode === 'tutor';
+      document.getElementById('viewTutor').classList.toggle('hidden', !isTutor);
+      document.getElementById('viewLicenseGate').classList.toggle('hidden', isTutor || state.licenseActive);
+      document.getElementById('viewShop').classList.toggle('hidden', isTutor || !state.licenseActive);
+
+      renderBottomNav();
+      if (isTutor) {
+        setTutorTab(state.tutorTab);
+      } else if (state.licenseActive) {
+        setShopTab(state.shopTab);
+      }
+    }
+
+    renderAll();
+  </script>
 </body>
 </html>
