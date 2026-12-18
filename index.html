@@ -1413,7 +1413,10 @@
                 <div class="muted">Porte ${p.porte} • Pelagem ${p.pelagem}</div>
               </div>
             </div>
-            <button class="btn btn-outline btn-sm" onclick="repetirAgendamento('${p.id}')">Agendar</button>
+<div style="display:flex; gap:6px;">
+  <button class="btn btn-outline btn-sm" onclick="repetirAgendamento('${p.id}')">Agendar</button>
+  <button class="btn btn-danger btn-sm" onclick="excluirPet('${p.id}')">Excluir</button>
+</div>
           </div>
         </div>
       `).join('');
@@ -1451,7 +1454,18 @@
       document.getElementById('npNome').value = '';
       document.getElementById('npObs').value = '';
       renderAll();
-    }
+     }
+    
+function excluirPet(id) {
+  if (!confirm('Excluir este pet e os agendamentos ligados a ele?')) return;
+  state.data.pets = state.data.pets.filter(p => p.id !== id);
+  state.data.agendamentos = state.data.agendamentos.filter(a => a.pet_id !== id);
+  if (state.selectedPetId === id) {
+    state.selectedPetId = state.data.pets[0]?.id || null;
+  }
+  saveData();
+  renderAll();
+}
 
     /* ================= PET SHOP: AGENDA ================= */
     function renderShopAgenda() {
@@ -1500,6 +1514,8 @@
               ${nextInfo ? `<button class="btn btn-primary btn-sm" onclick="avancarStatus('${a.id}')">${nextInfo.label}</button>` : ''}
               <button class="btn btn-outline btn-sm" onclick="abrirDetalhe('${a.id}', true)">Antes/Depois</button>
               <button class="btn btn-soft btn-sm" onclick="avisarWpp('${a.id}')">WhatsApp</button>
+              <button class="btn btn-danger btn-sm" onclick="excluirAgendamento('${a.id}')">Excluir</button>
+
             </div>
           </div>
         `;
