@@ -1,23 +1,12 @@
 {
-  "name": "PetAgenda — Pet Shop & Banho e Tosa",
+  "name": "PetAgenda",
   "short_name": "PetAgenda",
-  "start_url": "./petagenda.html",
-  "scope": "./",
+  "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#f4f9f8",
+  "background_color": "#f8fafc",
   "theme_color": "#0f766e",
   "icons": [
-    {
-      "src": "./icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "./icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
-    }
+    { "src": "Pet_icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "Pet_icon-512.png", "sizes": "512x512", "type": "image/png" }
   ]
 }
