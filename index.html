@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>PetAgenda — Agendamento & Cuidado</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="Pet_icon-192.png" />
+  <link rel="apple-touch-icon" href="Pet_icon-192.png" />
   <style>
     :root {
       --teal: #0f766e;
@@ -61,15 +64,12 @@
       letter-spacing: -0.02em;
     }
 
-    .brand-badge {
-      width: 32px;
-      height: 32px;
+    .brand-logo {
+      width: 34px;
+      height: 34px;
       border-radius: 10px;
-      background: linear-gradient(135deg, var(--teal), #14b8a6);
-      color: #fff;
-      display: grid;
-      place-items: center;
-      font-size: 1rem;
+      object-fit: cover;
+      display: block;
     }
 
     .mode-switch {
@@ -599,7 +599,7 @@
   <!-- TOPO -->
   <header class="topbar">
     <div class="brand">
-      <div class="brand-badge">🐾</div>
+      <img src="Pet_icon-192.png" alt="Logo PetAgenda" class="brand-logo" />
       <span id="headerBrandName">PetAgenda</span>
     </div>
     <div class="mode-switch" role="tablist">
@@ -875,7 +875,6 @@
       if (!reg) return { ok: false, msg: 'Chave de licença não encontrada.' };
       if (reg.ativa !== true) return { ok: false, msg: 'Esta licença está desativada ou pendente de regularização.' };
 
-      // Verifica validade se o campo expiraEm estiver preenchido (formato AAAA-MM-DD)
       if (reg.expiraEm && typeof reg.expiraEm === 'string' && reg.expiraEm.trim() !== '') {
         const exp = reg.expiraEm.trim();
         const hoje = new Date().toISOString().slice(0, 10);
@@ -1634,87 +1633,4 @@
       const reader = new FileReader();
       reader.onload = function (e) {
         const a = state.data.agendamentos.find(x => x.id === agId);
-        if (tipo === 'antes') a.foto_antes_url = e.target.result;
-        if (tipo === 'depois') a.foto_depois_url = e.target.result;
-        saveData();
-        abrirDetalhe(agId, true);
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function gerarCardComparativo(agId) {
-      const a = state.data.agendamentos.find(x => x.id === agId);
-      const pet = getPet(a.pet_id);
-      const canvas = document.getElementById('canvasCard');
-      const ctx = canvas.getContext('2d');
-
-      const imgA = new Image();
-      const imgD = new Image();
-      imgA.onload = () => {
-        imgD.onload = () => {
-          ctx.fillStyle = '#0f766e';
-          ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-          ctx.fillStyle = '#ffffff';
-          ctx.font = 'bold 40px sans-serif';
-          ctx.fillText(`${state.data.petshop_config.nome}`, 40, 62);
-          ctx.font = '26px sans-serif';
-          ctx.fillStyle = '#ccfbf1';
-          ctx.fillText(`Antes & Depois — ${pet.nome} (${fmtDataBR(a.data)})`, 40, 102);
-
-          ctx.drawImage(imgA, 40, 130, 480, 520);
-          ctx.drawImage(imgD, 560, 130, 480, 520);
-
-          ctx.fillStyle = 'rgba(15,23,42,0.75)';
-          ctx.fillRect(40, 600, 150, 50);
-          ctx.fillRect(560, 600, 160, 50);
-          ctx.fillStyle = '#fff';
-          ctx.font = 'bold 24px sans-serif';
-          ctx.fillText('ANTES', 72, 634);
-          ctx.fillText('DEPOIS', 592, 634);
-
-          canvas.toBlob(async blob => {
-            if (!blob) return;
-            const file = new File([blob], `petagenda-${pet.nome}.png`, { type: 'image/png' });
-            if (navigator.canShare && navigator.canShare({ files: [file] })) {
-              try {
-                await navigator.share({ files: [file], title: `Antes & Depois de ${pet.nome}` });
-                return;
-              } catch (e) {}
-            }
-            const url = URL.createObjectURL(blob);
-            const link = document.createElement('a');
-            link.href = url;
-            link.download = `petagenda-${pet.nome}.png`;
-            link.click();
-            URL.revokeObjectURL(url);
-          }, 'image/png');
-        };
-        imgD.src = a.foto_depois_url;
-      };
-      imgA.src = a.foto_antes_url;
-    }
-
-    function fecharModal(id) {
-      document.getElementById(id).classList.remove('open');
-    }
-
-    /* ================= INIT ================= */
-    function renderAll() {
-      const isTutor = state.mode === 'tutor';
-      document.getElementById('viewTutor').classList.toggle('hidden', !isTutor);
-      document.getElementById('viewLicenseGate').classList.toggle('hidden', isTutor || state.licenseActive);
-      document.getElementById('viewShop').classList.toggle('hidden', isTutor || !state.licenseActive);
-
-      renderBottomNav();
-      if (isTutor) {
-        setTutorTab(state.tutorTab);
-      } else if (state.licenseActive) {
-        setShopTab(state.shopTab);
-      }
-    }
-
-    renderAll();
-  </script>
-</body>
-</html>
+        if (tipo === 'antes') a.foto_antes_url
