@@ -1250,7 +1250,11 @@
             </div>
             <div class="hero-footer">
               <span class="price-tag">${fmtMoeda(a.valor_total)}</span>
-              <button class="btn btn-outline btn-sm" onclick="abrirDetalhe('${a.id}', false)">Ver mais</button>
+              <div style="display:flex; gap:6px;">
+  <button class="btn btn-outline btn-sm" onclick="abrirDetalhe('${a.id}', false)">Ver mais</button>
+  <button class="btn btn-danger btn-sm" onclick="excluirAgendamento('${a.id}')">Cancelar</button>
+</div>
+
             </div>
           </div>
         `;
@@ -1535,6 +1539,12 @@ function excluirPet(id) {
       renderShopAgenda();
     }
 
+    function excluirAgendamento(id) {
+  if (!confirm('Deseja cancelar e excluir apenas este agendamento? O cadastro do pet será mantido.')) return;
+  state.data.agendamentos = state.data.agendamentos.filter(a => a.id !== id);
+  saveData();
+  renderAll();
+}
     function avisarWpp(id) {
       const a = state.data.agendamentos.find(x => x.id === id);
       const pet = getPet(a.pet_id);
