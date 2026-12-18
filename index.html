@@ -446,7 +446,7 @@
       border-top: 1px solid var(--border);
       display: flex;
       justify-content: space-around;
-      padding: 8px 12px calc(10px + env(safe-area-inset-bottom));
+      padding: 8px 6px calc(10px + env(safe-area-inset-bottom));
       z-index: 40;
     }
 
@@ -461,9 +461,9 @@
       font-size: 0.72rem;
       font-weight: 700;
       cursor: pointer;
-      padding: 6px 16px;
+      padding: 6px 10px;
       border-radius: 12px;
-      min-width: 82px;
+      min-width: 68px;
     }
 
     .nav-btn.active {
@@ -714,8 +714,7 @@
         <h2 class="section-title">Acesso do Pet Shop</h2>
         <p class="section-sub">Informe a sua chave de licença para liberar o painel de gestão neste aparelho.</p>
 
-        <input type="text" id="inputChaveLicenca" placeholder="Digite sua chave de licença"
- style="text-align:center; font-weight:700; text-transform:uppercase; letter-spacing:0.06em;" />
+        <input type="text" id="inputChaveLicenca" placeholder="Digite sua chave de licença" style="text-align:center; font-weight:700; text-transform:uppercase; letter-spacing:0.06em;" />
 
         <button class="btn btn-primary btn-block" id="btnValidarChave" onclick="ativarLicenca()">
           Ativar licença
@@ -745,14 +744,26 @@
         <div id="listaShopAgenda"></div>
       </section>
 
-      <!-- SHOP ABA 2: RETORNOS 15 DIAS -->
+      <!-- SHOP ABA 2: PETS CADASTRADOS -->
+      <section id="shopTabPets" class="hidden">
+        <div class="row-between" style="margin-bottom:10px;">
+          <div>
+            <h2 class="section-title">Pets Cadastrados</h2>
+            <p class="section-sub" style="margin-bottom:0;">Consulte, cadastre ou exclua pets direto no balcão.</p>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="abrirModalNovoPet()">+ Novo pet</button>
+        </div>
+        <div id="listaPetsShop"></div>
+      </section>
+
+      <!-- SHOP ABA 3: RETORNOS 15 DIAS -->
       <section id="shopTabRetornos" class="hidden">
         <h2 class="section-title">Retornos (15 dias)</h2>
         <p class="section-sub">Pets que já passaram do prazo ideal de retorno para novo banho.</p>
         <div id="listaRetornos"></div>
       </section>
 
-      <!-- SHOP ABA 3: AJUSTES -->
+      <!-- SHOP ABA 4: AJUSTES -->
       <section id="shopTabAjustes" class="hidden">
         <h2 class="section-title">Ajustes do Pet Shop</h2>
         <p class="section-sub">Configure a grade de horários e gerencie sua licença.</p>
@@ -1172,10 +1183,12 @@
     function setShopTab(tab) {
       state.shopTab = tab;
       document.getElementById('shopTabAgenda').classList.toggle('hidden', tab !== 'agenda');
+      document.getElementById('shopTabPets').classList.toggle('hidden', tab !== 'pets');
       document.getElementById('shopTabRetornos').classList.toggle('hidden', tab !== 'retornos');
       document.getElementById('shopTabAjustes').classList.toggle('hidden', tab !== 'ajustes');
       renderBottomNav();
       if (tab === 'agenda') renderShopAgenda();
+      if (tab === 'pets') renderPetsShop();
       if (tab === 'retornos') renderRetornos();
       if (tab === 'ajustes') renderAjustesShop();
     }
@@ -1203,6 +1216,9 @@
         nav.innerHTML = `
           <button class="nav-btn ${state.shopTab === 'agenda' ? 'active' : ''}" onclick="setShopTab('agenda')">
             <span class="nav-icon">📋</span><span>Agenda</span>
+          </button>
+          <button class="nav-btn ${state.shopTab === 'pets' ? 'active' : ''}" onclick="setShopTab('pets')">
+            <span class="nav-icon">🐾</span><span>Pets</span>
           </button>
           <button class="nav-btn ${state.shopTab === 'retornos' ? 'active' : ''}" onclick="setShopTab('retornos')">
             <span class="nav-icon">🔁</span><span>Retornos</span>
@@ -1251,10 +1267,9 @@
             <div class="hero-footer">
               <span class="price-tag">${fmtMoeda(a.valor_total)}</span>
               <div style="display:flex; gap:6px;">
-  <button class="btn btn-outline btn-sm" onclick="abrirDetalhe('${a.id}', false)">Ver mais</button>
-  <button class="btn btn-danger btn-sm" onclick="excluirAgendamento('${a.id}')">Cancelar</button>
-</div>
-
+                <button class="btn btn-outline btn-sm" onclick="abrirDetalhe('${a.id}', false)">Ver mais</button>
+                <button class="btn btn-danger btn-sm" onclick="excluirAgendamento('${a.id}')">Cancelar</button>
+              </div>
             </div>
           </div>
         `;
@@ -1293,6 +1308,12 @@
 
     function repetirAgendamento(petId) {
       state.selectedPetId = petId;
+      state.mode = 'tutor';
+      document.getElementById('btnModeTutor').classList.add('active');
+      document.getElementById('btnModeShop').classList.remove('active');
+      document.getElementById('viewTutor').classList.remove('hidden');
+      document.getElementById('viewLicenseGate').classList.add('hidden');
+      document.getElementById('viewShop').classList.add('hidden');
       setTutorTab('agendar');
     }
 
@@ -1352,6 +1373,9 @@
     }
 
     function confirmarAgendamento() {
+      if (!state.selectedPetId) {
+        return alert('Cadastre ou selecione um pet antes de agendar.');
+      }
       if (!state.selectedHorario) {
         return alert('Escolha um horário disponível na grade antes de confirmar.');
       }
@@ -1407,6 +1431,11 @@
       document.getElementById('perfilTutorWpp').value = tutor.whatsapp;
 
       const list = document.getElementById('listaPetsTutor');
+      if (state.data.pets.length === 0) {
+        list.innerHTML = `<div class="card"><p class="muted" style="text-align:center;">Nenhum pet cadastrado. Clique em "+ Novo pet" acima.</p></div>`;
+        return;
+      }
+
       list.innerHTML = state.data.pets.map(p => `
         <div class="card" style="padding:12px 14px;">
           <div class="row-between">
@@ -1417,13 +1446,44 @@
                 <div class="muted">Porte ${p.porte} • Pelagem ${p.pelagem}</div>
               </div>
             </div>
-<div style="display:flex; gap:6px;">
-  <button class="btn btn-outline btn-sm" onclick="repetirAgendamento('${p.id}')">Agendar</button>
-  <button class="btn btn-danger btn-sm" onclick="excluirPet('${p.id}')">Excluir</button>
-</div>
+            <div style="display:flex; gap:6px;">
+              <button class="btn btn-outline btn-sm" onclick="repetirAgendamento('${p.id}')">Agendar</button>
+              <button class="btn btn-danger btn-sm" onclick="excluirPet('${p.id}')">Excluir</button>
+            </div>
           </div>
         </div>
       `).join('');
+    }
+
+    /* ================= PET SHOP: PETS CADASTRADOS ================= */
+    function renderPetsShop() {
+      const list = document.getElementById('listaPetsShop');
+      if (state.data.pets.length === 0) {
+        list.innerHTML = `<div class="card"><p class="muted" style="text-align:center;">Nenhum pet cadastrado ainda. Clique em "+ Novo pet" acima.</p></div>`;
+        return;
+      }
+
+      list.innerHTML = state.data.pets.map(p => {
+        const tutor = getTutor(p.tutor_id);
+        return `
+          <div class="card" style="padding:12px 14px;">
+            <div class="row-between">
+              <div style="display:flex; gap:10px; align-items:center;">
+                <div class="pet-thumb" style="width:48px; height:48px; font-size:1.25rem;">${p.especie === 'gato' ? '🐱' : '🐶'}</div>
+                <div>
+                  <strong>${p.nome}</strong> <span class="muted" style="font-weight:600;">• ${tutor.nome}</span>
+                  <div class="muted">Porte ${p.porte} • Pelagem ${p.pelagem}</div>
+                  ${p.observacoes ? `<div class="muted" style="font-size:0.75rem; margin-top:2px;">Obs: ${p.observacoes}</div>` : ''}
+                </div>
+              </div>
+              <div style="display:flex; gap:6px;">
+                <button class="btn btn-outline btn-sm" onclick="repetirAgendamento('${p.id}')">Agendar</button>
+                <button class="btn btn-danger btn-sm" onclick="excluirPet('${p.id}')">Excluir</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
     }
 
     function salvarPerfilTutor() {
@@ -1458,18 +1518,18 @@
       document.getElementById('npNome').value = '';
       document.getElementById('npObs').value = '';
       renderAll();
-     }
-    
-function excluirPet(id) {
-  if (!confirm('Excluir este pet e os agendamentos ligados a ele?')) return;
-  state.data.pets = state.data.pets.filter(p => p.id !== id);
-  state.data.agendamentos = state.data.agendamentos.filter(a => a.pet_id !== id);
-  if (state.selectedPetId === id) {
-    state.selectedPetId = state.data.pets[0]?.id || null;
-  }
-  saveData();
-  renderAll();
-}
+    }
+
+    function excluirPet(id) {
+      if (!confirm('Excluir este pet e os agendamentos ligados a ele?')) return;
+      state.data.pets = state.data.pets.filter(p => p.id !== id);
+      state.data.agendamentos = state.data.agendamentos.filter(a => a.pet_id !== id);
+      if (state.selectedPetId === id) {
+        state.selectedPetId = state.data.pets[0]?.id || null;
+      }
+      saveData();
+      renderAll();
+    }
 
     /* ================= PET SHOP: AGENDA ================= */
     function renderShopAgenda() {
@@ -1519,7 +1579,6 @@ function excluirPet(id) {
               <button class="btn btn-outline btn-sm" onclick="abrirDetalhe('${a.id}', true)">Antes/Depois</button>
               <button class="btn btn-soft btn-sm" onclick="avisarWpp('${a.id}')">WhatsApp</button>
               <button class="btn btn-danger btn-sm" onclick="excluirAgendamento('${a.id}')">Excluir</button>
-
             </div>
           </div>
         `;
@@ -1540,11 +1599,12 @@ function excluirPet(id) {
     }
 
     function excluirAgendamento(id) {
-  if (!confirm('Deseja cancelar e excluir apenas este agendamento? O cadastro do pet será mantido.')) return;
-  state.data.agendamentos = state.data.agendamentos.filter(a => a.id !== id);
-  saveData();
-  renderAll();
-}
+      if (!confirm('Deseja cancelar e excluir apenas este agendamento? O cadastro do pet será mantido.')) return;
+      state.data.agendamentos = state.data.agendamentos.filter(a => a.id !== id);
+      saveData();
+      renderAll();
+    }
+
     function avisarWpp(id) {
       const a = state.data.agendamentos.find(x => x.id === id);
       const pet = getPet(a.pet_id);
@@ -1741,10 +1801,10 @@ function excluirPet(id) {
     }
 
     renderAll();
-    if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('./sw.js').catch(() => {});
-}
 
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
   </script>
 </body>
 </html>
